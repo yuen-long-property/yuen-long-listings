@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>元朗私人屋苑新放盤｜2026年12月16日</title>
+<meta name="description" content="元朗私人屋苑 2026年12月16日新放盤一覽：搜尋屋苑、按房數同預算篩選、按售價／呎價／面積排序，每項連返 28hse 原頁。">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202b;--mut:#5c6b7a;--line:#dde4ea;--acc:#0b6e4f;--acc2:#e7f3ee;--price:#b42318;--chip:#eef2f5}
+@media(prefers-color-scheme:dark){:root{--bg:#10161c;--card:#1a232d;--ink:#edf2f6;--mut:#a7b4c0;--line:#2c3946;--acc:#3ecf9b;--acc2:#17352a;--price:#ff8a7a;--chip:#232f3b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang HK","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(24px,4.5vw,36px);margin:4px 0 6px;letter-spacing:.01em}
+.sub{color:var(--mut);line-height:1.6;margin:0 0 16px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:22px;display:block}.stat span{color:var(--mut);font-size:13px}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 160px}
+input,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+label{font-size:13px;color:var(--mut);display:block;margin:0 0 5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+@media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0b1712}}
+.count{color:var(--mut);margin:16px 2px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:var(--chip)}
+.body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.estate{font-size:19px;font-weight:800}.unit{color:var(--mut);font-size:14px}
+.price{color:var(--price);font-size:24px;font-weight:800}.price small{font-size:14px;color:var(--mut);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:6px}.meta span{background:var(--acc2);border-radius:999px;padding:4px 10px;font-size:13px}
+.title{color:var(--mut);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.agency{font-size:13px;color:var(--mut)}
+a.btn{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:12px 16px}
+a.card-link{color:inherit;text-decoration:none;display:block;padding:2px 0}
+@media(prefers-color-scheme:dark){a.btn{color:#0b1712}}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:36px 18px;text-align:center;color:var(--mut)}
+.notes{margin-top:26px;color:var(--mut);font-size:13.5px;line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.notes h2{font-size:16px;color:var(--ink);margin:0 0 8px}.notes ul{margin:0;padding-left:20px}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.controls{position:static}}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.topbar h1{flex:1 1 220px}
+.export-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:4px;padding:12px 22px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(11,110,79,.28)}
+@media(prefers-color-scheme:dark){.export-btn{color:#0b1712}}
+.export-btn svg{width:20px;height:20px;flex:none}
+.export-btn[disabled]{opacity:.55;cursor:wait}
+.export-status{color:var(--ink);background:var(--acc2);border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:700;margin:10px 0 0;padding:10px 12px}
+.export-status:empty{display:none}
+.filter-summary{display:none}
+.print-url{display:none;font-size:12px;color:var(--mut);word-break:break-all;line-height:1.45;user-select:text;-webkit-user-select:text}
+.export-btn:active,a.btn:active,.chip:active,button.share-btn:active{transform:scale(.98);filter:brightness(.92)}
+button,a.btn,a.download-btn,a.print-url{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a.print-url{color:var(--acc);text-decoration:underline;text-underline-offset:2px;padding:4px 0}
+button.share-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;border-radius:12px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:12px 20px}
+button.share-btn[hidden]{display:none}
+a.btn{-webkit-tap-highlight-color:transparent}
+.export-panel{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px;margin:12px 0 16px}
+.export-panel[hidden]{display:none}
+.export-panel h2{font-size:18px;margin:0 0 6px}
+.export-panel p{color:var(--mut);font-size:14px;line-height:1.6;margin:0 0 12px}
+a.download-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-size:17px;font-weight:800;padding:12px 20px}
+@media(prefers-color-scheme:dark){a.download-btn{color:#0b1712}}
+a.download-btn:active{transform:scale(.98);filter:brightness(.92)}
+.export-preview{margin-top:14px;display:grid;gap:12px}
+.export-preview img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+@page{size:A4;margin:12mm}
+@media print{
+:root{--bg:#fff;--card:#fff;--ink:#17202b;--mut:#5c6b7a;--line:#dde4ea;--acc:#0b6e4f;--acc2:#e7f3ee;--price:#b42318;--chip:#eef2f5}
+body{background:#fff;padding-bottom:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:none;padding:0}
+.controls,.export-btn,.export-status,.export-panel,a.btn,button.share-btn{display:none!important}
+.filter-summary{display:block;color:var(--mut);font-size:14px;margin:0 2px 4px}
+.print-url{display:block}
+.stats{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:1fr 1fr}
+.card,.stat,.notes{break-inside:avoid;page-break-inside:avoid}
+h1{font-size:28px}
+}
+</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b7a43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="元朗放盤公開版">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('install-app');if(b)b.style.display='block';});
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=document.createElement('button');b.id='install-app';b.textContent='安裝到桌面';b.style.cssText='display:none;position:fixed;right:16px;bottom:16px;z-index:9999;background:#0b7a43;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+ b.onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;b.style.display='none';}};
+ document.body.appendChild(b);
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+ if(!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)){b.textContent='加入主畫面：分享 → 加入主畫面';b.style.display='block';b.onclick=()=>alert('請按 Safari 下方「分享」按鈕，再選「加入主畫面」，名稱會顯示為「元朗放盤公開版」。');}
+});
+</script>
+</head><body><main class="wrap">
+<div class="topbar"><h1>元朗私人屋苑新放盤</h1><button class="export-btn" id="exportPdf" type="button" aria-label="導出目前顯示內容為 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>導出PDF</button></div>
+<p class="export-status" id="exportStatus" role="status" aria-live="polite"></p>
+<section class="export-panel" id="exportPanel" hidden aria-label="PDF 導出結果">
+<h2 id="exportPanelTitle">PDF 已產生</h2>
+<p>撳下面綠色按鈕，一按即入 PDF，再儲存到手機。如果喺 WhatsApp 等程式入面開啟本頁、按鈕冇反應，請撳「分享／儲存 PDF」，或者長按下面嘅預覽圖儲存。</p>
+<a class="download-btn" id="downloadPdf" href="#" rel="noopener" download>⬇ 一按開啟／下載 PDF</a>
+<button class="share-btn" id="sharePdf" type="button" hidden>分享／儲存 PDF</button>
+<div class="export-preview" id="exportPreview"></div>
+</section>
+<p class="sub">報告日期：2026年12月16日 · 資料來源：28hse.com · 共 38 個放盤，逐項刊登日期已核實（搜尋時間：2026-12-17 08:59–09:08，香港時間）。撳每項下面嘅綠色按鈕，一按即入 28hse 原頁，唔使複製連結。（2026年12月17日一按即入版）</p>
+<section class="stats" aria-label="當日概要">
+<div class="stat"><b>38 個</b><span>當日新放盤（2026-12-16）</span></div>
+<div class="stat"><b>$655萬</b><span>售價中位數 HK$6,550,000（38 個放盤）</span></div>
+<div class="stat"><b>$12,557</b><span>實用呎價中位數約 HK$12,557/呎（38 個放盤）</span></div>
+<div class="stat"><b>The YOHO Hub</b><span>放盤最多 · 5 個</span></div>
+</section>
+<section class="controls" aria-label="搜尋同篩選">
+<div class="row">
+<div style="flex:2 1 220px"><label for="q">搜尋屋苑、座數或代理</label><input id="q" type="search" placeholder="例如：柏瓏、錦繡、美聯…"></div>
+<div><label for="budget">預算上限</label><select id="budget"><option value="">不限預算</option><option value="600">$600萬以下</option><option value="800">$800萬以下</option><option value="1000">$1,000萬以下</option><option value="1200">$1,200萬以下</option><option value="1500">$1,500萬以下</option><option value="2000">$2,000萬以下</option></select></div>
+<div><label for="sort">排序</label><select id="sort"><option value="new">刊登次序（新至舊）</option><option value="priceAsc">售價：低至高</option><option value="priceDesc">售價：高至低</option><option value="psfAsc">呎價：低至高</option><option value="areaDesc">面積：大至小</option></select></div>
+</div>
+<div class="chips" id="rooms" role="group" aria-label="房數">
+<button class="chip" data-r="" aria-pressed="true">全部房數</button>
+<button class="chip" data-r="1" aria-pressed="false">1房</button>
+<button class="chip" data-r="2" aria-pressed="false">2房</button>
+<button class="chip" data-r="3" aria-pressed="false">3房</button>
+<button class="chip" data-r="4" aria-pressed="false">4房或以上</button>
+</div></section>
+<p class="filter-summary" id="filterSummary"></p>
+<p class="count" id="count" role="status"></p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>冇符合條件嘅放盤，試吓放寬預算或清除搜尋字眼。</div>
+<section class="notes"><h2>資料說明</h2><ul>
+<li>本頁為報告日期 2026-12-16 當日刊登放盤嘅一覽，共 38 個放盤；售價中位數 HK$6,550,000（$655萬元，38 個放盤），實用呎價中位數約 HK$12,557/呎（38 個放盤）。售價、面積同供應以 28hse 原頁及代理最新資料為準。</li>
+<li>範圍為 28hse「元朗,洪水橋」私人屋苑放售盤；天水圍為網站另一分類，未包括在內。</li>
+<li>28hse 詳情頁只顯示刊登日期、無顯示時間，故只能確認刊登日期（本頁 38 個放盤均為 2026-12-16），未能確認刊登時分。</li>
+<li>「私人屋苑」分類跟隨 28hse：永興大廈、好順福大廈及好順意大廈類別可疑、待覆核（名稱看似單幢大廈）；加州花園、錦繡花園及加州豪園嘅放盤為獨立屋／全幢，網站歸入私人屋苑。</li>
+<li>柏瓏II 9座低層B2室有兩個放盤（售價及代理不同），可能係同一單位重複放盤。</li>
+</ul></section>
+</main>
+<script>
+var DATA=[{"property_id": 4027802, "estate": "Yoho Town", "unit_desc": "5座高層C室", "note": "黃金置頂", "price_wan": 593.0, "price_text": "$593 萬元", "area_sqft": 393, "psf": 15089, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "吉時置業有限公司", "url": "https://www.28hse.com/buy/apartment/property-4027802"}, {"property_id": 4144021, "estate": "The YOHO Hub", "unit_desc": "B期1座中層J室", "note": "", "price_wan": 610.0, "price_text": "$610 萬元", "area_sqft": 326, "psf": 18712, "rooms": 1, "rooms_text": "1房", "baths_text": "未顯示", "direction": "西南", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4144021"}, {"property_id": 4144007, "estate": "翹翠峰", "unit_desc": "2座低層D室", "note": "", "price_wan": 560.0, "price_text": "$560 萬元", "area_sqft": 526, "psf": 10646, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "南", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4144007"}, {"property_id": 4143996, "estate": "原築", "unit_desc": "2座低層A室", "note": "", "price_wan": 480.0, "price_text": "$480 萬元", "area_sqft": 481, "psf": 9979, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "南", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143996"}, {"property_id": 4143982, "estate": "爾巒", "unit_desc": "茵羅洛斯大道5座中層C室", "note": "", "price_wan": 1000.0, "price_text": "$1,000 萬元", "area_sqft": 877, "psf": 11403, "rooms": 4, "rooms_text": "4房", "baths_text": "2浴室", "direction": "東北", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143982"}, {"property_id": 4143978, "estate": "峻巒", "unit_desc": "1A期10A座高層A室", "note": "", "price_wan": 750.0, "price_text": "$750 萬元", "area_sqft": 642, "psf": 11682, "rooms": 3, "rooms_text": "3房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143978"}, {"property_id": 4143976, "estate": "柏瓏II", "unit_desc": "9座低層B2室", "note": "可能與第23項同一單位重複放盤（售價/代理不同）", "price_wan": 745.0, "price_text": "$745 萬元", "area_sqft": 455, "psf": 16374, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143976"}, {"property_id": 4143964, "estate": "柏逸", "unit_desc": "1座高層D6室", "note": "", "price_wan": 460.0, "price_text": "$460 萬元", "area_sqft": 502, "psf": 9163, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143964"}, {"property_id": 4143958, "estate": "溱林（洪水橋）", "unit_desc": "10座中層A室", "note": "連車位", "price_wan": 1280.0, "price_text": "$1,280 萬元", "area_sqft": 1163, "psf": 11006, "rooms": 4, "rooms_text": "4房", "baths_text": "3浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143958"}, {"property_id": 4143939, "estate": "蔚林（洪水橋）", "unit_desc": "2座低層，室未顯示", "note": "", "price_wan": 460.0, "price_text": "$460 萬元", "area_sqft": 353, "psf": 13031, "rooms": 1, "rooms_text": "1房", "baths_text": "未顯示", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143939"}, {"property_id": 4143738, "estate": "世宙", "unit_desc": "3座中層F室", "note": "", "price_wan": 868.0, "price_text": "$868 萬元", "area_sqft": 645, "psf": 13457, "rooms": 3, "rooms_text": "3房", "baths_text": "未顯示", "direction": "南", "date": "2026-12-16", "agency": "中原地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143738"}, {"property_id": 4143693, "estate": "加州花園", "unit_desc": "1C期紫蘭徑全幢", "note": "網站標私人屋苑，獨立屋/全幢", "price_wan": 1220.0, "price_text": "$1,220 萬元", "area_sqft": 1377, "psf": 8860, "rooms": 3, "rooms_text": "3房", "baths_text": "3浴室", "direction": "南", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143693"}, {"property_id": 4143625, "estate": "The YOHO Hub", "unit_desc": "B期1座中層C室", "note": "標題稱兩房、欄位標3房", "price_wan": 1150.0, "price_text": "$1,150 萬元", "area_sqft": 536, "psf": 21455, "rooms": 3, "rooms_text": "3房", "baths_text": "未顯示", "direction": "北", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143625"}, {"property_id": 4143605, "estate": "朗庭園", "unit_desc": "1座高層B室", "note": "", "price_wan": 488.0, "price_text": "$488 萬元", "area_sqft": 431, "psf": 11323, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "西北", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143605"}, {"property_id": 4143601, "estate": "The YOHO Hub", "unit_desc": "C期8座中層A室", "note": "", "price_wan": 915.0, "price_text": "$915 萬元", "area_sqft": 468, "psf": 19551, "rooms": 2, "rooms_text": "2房", "baths_text": "未顯示", "direction": "未顯示", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143601"}, {"property_id": 4143576, "estate": "The YOHO Hub", "unit_desc": "B期1座低層A室", "note": "", "price_wan": 1950.0, "price_text": "$1,950 萬元", "area_sqft": 927, "psf": 21036, "rooms": 4, "rooms_text": "4房", "baths_text": "未顯示", "direction": "西北", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143576"}, {"property_id": 4143539, "estate": "The YOHO Hub", "unit_desc": "C期8座高層F室", "note": "", "price_wan": 1050.0, "price_text": "$1,050 萬元", "area_sqft": 520, "psf": 20192, "rooms": 3, "rooms_text": "3房", "baths_text": "未顯示", "direction": "東南", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143539"}, {"property_id": 4143370, "estate": "逸翠軒（洪水橋）", "unit_desc": "6座低層C室", "note": "連花園/車位", "price_wan": 728.0, "price_text": "$728 萬元", "area_sqft": 619, "psf": 11761, "rooms": 3, "rooms_text": "3房", "baths_text": "未顯示", "direction": "西北", "date": "2026-12-16", "agency": "中原地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143370"}, {"property_id": 4143355, "estate": "永興大廈", "unit_desc": "中層，座/室未顯示", "note": "名稱似單幢大廈但網站標私人屋苑，類別可疑待覆核；標題稱兩房", "price_wan": 345.0, "price_text": "$345 萬元", "area_sqft": 320, "psf": 10781, "rooms": null, "rooms_text": "房數未顯示", "baths_text": "未顯示", "direction": "未顯示", "date": "2026-12-16", "agency": "皓一地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143355"}, {"property_id": 4143294, "estate": "峻巒", "unit_desc": "2B期27A座高層A室", "note": "標題稱細3房、欄位標2房", "price_wan": 698.0, "price_text": "$698 萬元", "area_sqft": 581, "psf": 12014, "rooms": 2, "rooms_text": "2房", "baths_text": "未顯示", "direction": "未顯示", "date": "2026-12-16", "agency": "中原地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143294"}, {"property_id": 4143266, "estate": "尚悅", "unit_desc": "2座中層F室", "note": "標題提及$418萬，與售價欄$435萬不同", "price_wan": 435.0, "price_text": "$435 萬元", "area_sqft": 356, "psf": 12219, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "東南", "date": "2026-12-16", "agency": "中原地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143266"}, {"property_id": 4143262, "estate": "尚悅", "unit_desc": "2座低層，室未顯示", "note": "", "price_wan": 450.0, "price_text": "$450 萬元", "area_sqft": 425, "psf": 10588, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "中原地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143262"}, {"property_id": 4143247, "estate": "柏瓏II", "unit_desc": "9座低層B2室", "note": "可能與第7項同一單位重複放盤（售價/代理不同）", "price_wan": 720.0, "price_text": "$720 萬元", "area_sqft": 455, "psf": 15824, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "東北", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143247"}, {"property_id": 4143230, "estate": "峻巒", "unit_desc": "2B期27A座高層B室", "note": "", "price_wan": 600.0, "price_text": "$600 萬元", "area_sqft": 461, "psf": 13015, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "南", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143230"}, {"property_id": 3886877, "estate": "好順福大廈", "unit_desc": "中層，座/室未顯示", "note": "名稱似單幢大廈但網站標私人屋苑，類別可疑待覆核", "price_wan": 300.0, "price_text": "$300 萬元", "area_sqft": 274, "psf": 10949, "rooms": 2, "rooms_text": "2房", "baths_text": "未顯示", "direction": "未顯示", "date": "2026-12-16", "agency": "富兒地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-3886877"}, {"property_id": 3919837, "estate": "Yoho Midtown", "unit_desc": "M7座中層E室", "note": "", "price_wan": 1375.0, "price_text": "$1,375 萬元", "area_sqft": 938, "psf": 14659, "rooms": 4, "rooms_text": "4房", "baths_text": "2浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "富兒地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-3919837"}, {"property_id": 4143190, "estate": "世宙", "unit_desc": "1座高層H室", "note": "", "price_wan": 680.0, "price_text": "$680 萬元", "area_sqft": 429, "psf": 15851, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "西", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143190"}, {"property_id": 4143141, "estate": "滙都II（洪水橋）", "unit_desc": "5座中層B02室", "note": "", "price_wan": 430.0, "price_text": "$430 萬元", "area_sqft": 338, "psf": 12722, "rooms": 1, "rooms_text": "1房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143141"}, {"property_id": 4143103, "estate": "Yoho Midtown", "unit_desc": "M6座低層A室", "note": "", "price_wan": 828.0, "price_text": "$828 萬元", "area_sqft": 478, "psf": 17322, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143103"}, {"property_id": 4143043, "estate": "錦繡花園", "unit_desc": "M段全幢", "note": "網站標私人屋苑，獨立屋/全幢", "price_wan": 1100.0, "price_text": "$1,100 萬元", "area_sqft": 848, "psf": 12972, "rooms": 3, "rooms_text": "3房", "baths_text": "2浴室", "direction": "東", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143043"}, {"property_id": 4143035, "estate": "加州花園", "unit_desc": "1D期丁香徑全幢", "note": "網站標私人屋苑，獨立屋/全幢", "price_wan": 1250.0, "price_text": "$1,250 萬元", "area_sqft": 1016, "psf": 12303, "rooms": 3, "rooms_text": "3房", "baths_text": "未顯示", "direction": "未顯示", "date": "2026-12-16", "agency": "利嘉閣地產有限公司", "url": "https://www.28hse.com/buy/apartment/property-4143035"}, {"property_id": 3353483, "estate": "御景園", "unit_desc": "2座中層C室", "note": "連租約放售", "price_wan": 550.0, "price_text": "$550 萬元", "area_sqft": 647, "psf": 8501, "rooms": 3, "rooms_text": "3房", "baths_text": "2浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "世紀21專業地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-3353483"}, {"property_id": 4142942, "estate": "尚悅", "unit_desc": "1座中層H室", "note": "", "price_wan": 630.0, "price_text": "$630 萬元", "area_sqft": 424, "psf": 14858, "rooms": null, "rooms_text": "房數未顯示", "baths_text": "未顯示", "direction": "北", "date": "2026-12-16", "agency": "中原地產代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4142942"}, {"property_id": 4142926, "estate": "采葉庭", "unit_desc": "1座中層E室", "note": "", "price_wan": 570.0, "price_text": "$570 萬元", "area_sqft": 460, "psf": 12391, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "西", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4142926"}, {"property_id": 4142921, "estate": "加州豪園", "unit_desc": "麥蘭徑全幢", "note": "網站標私人屋苑，獨立屋/全幢", "price_wan": 1300.0, "price_text": "$1,300 萬元", "area_sqft": 1348, "psf": 9644, "rooms": null, "rooms_text": "房數未顯示", "baths_text": "3浴室", "direction": "北", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4142921"}, {"property_id": 4142909, "estate": "雨後", "unit_desc": "中層M室，座未顯示", "note": "", "price_wan": 528.0, "price_text": "$528 萬元", "area_sqft": 372, "psf": 14194, "rooms": 1, "rooms_text": "1房", "baths_text": "1浴室", "direction": "未顯示", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4142909"}, {"property_id": 4142907, "estate": "朗天峰", "unit_desc": "1座(1A)中層J室", "note": "", "price_wan": 430.0, "price_text": "$430 萬元", "area_sqft": 311, "psf": 13826, "rooms": 1, "rooms_text": "1房", "baths_text": "1浴室", "direction": "西", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4142907"}, {"property_id": 4142901, "estate": "好順意大廈", "unit_desc": "B座低層1室", "note": "名稱似單幢大廈但網站標私人屋苑，類別可疑待覆核", "price_wan": 290.0, "price_text": "$290 萬元", "area_sqft": 266, "psf": 10902, "rooms": 2, "rooms_text": "2房", "baths_text": "1浴室", "direction": "西南", "date": "2026-12-16", "agency": "美聯物業代理有限公司", "url": "https://www.28hse.com/buy/apartment/property-4142901"}];
+var state={q:"",budget:"",sort:"new",rooms:""};
+var currentList=DATA.slice();
+function fmt(n){return n.toLocaleString("en-HK")}
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function safeUrl(u){return /^https:\/\/www\.28hse\.com\//.test(u||"")?esc(u):"#"}
+function render(){
+ var list=DATA.filter(function(d){
+  var hay=(d.estate+" "+(d.unit_desc||"")+" "+(d.agency||"")+" "+(d.note||"")).toLowerCase();
+  if(state.q && hay.indexOf(state.q.toLowerCase())<0) return false;
+  if(state.budget && (d.price_wan==null || d.price_wan>+state.budget)) return false;
+  if(state.rooms){ if(d.rooms==null) return false; if(state.rooms==="4" ? d.rooms<4 : d.rooms!==+state.rooms) return false; }
+  return true;
+ });
+ var s=state.sort;
+ if(s!=="new") list=list.slice().sort(function(a,b){
+   function v(d){return s==="priceAsc"||s==="priceDesc"?d.price_wan:s==="psfAsc"?d.psf:d.area_sqft}
+   var x=v(a),y=v(b); if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
+   return (s==="priceDesc"||s==="areaDesc")?y-x:x-y;
+ });
+ currentList=list;
+ document.getElementById("count").textContent="顯示 "+list.length+" / "+DATA.length+" 項";
+ var parts=[];
+ if(state.q)parts.push("搜尋「"+state.q+"」");
+ if(state.rooms)parts.push(state.rooms==="4"?"4房或以上":state.rooms+"房");
+ if(state.budget)parts.push("預算上限 $"+fmt(+state.budget)+"萬");
+ var sortLabels={new:"刊登次序（新至舊）",priceAsc:"售價低至高",priceDesc:"售價高至低",psfAsc:"呎價低至高",areaDesc:"面積大至小"};
+ parts.push("排序："+(sortLabels[s]||s));
+ document.getElementById("filterSummary").textContent=(state.q||state.rooms||state.budget)
+   ?"篩選條件："+parts.join(" · ")
+   :"篩選條件：全部放盤（未篩選）· "+parts.join(" · ");
+ document.getElementById("empty").hidden=list.length>0;
+ document.getElementById("grid").innerHTML=list.map(function(d){
+  var meta=[];
+  if(d.area_sqft)meta.push("實用 "+fmt(d.area_sqft)+" 呎");
+  if(d.rooms_text)meta.push(d.rooms_text);
+  if(d.baths_text)meta.push(d.baths_text==="未顯示"?"浴室未顯示":d.baths_text);
+  if(d.direction)meta.push(d.direction==="未顯示"?"座向未顯示":"向"+d.direction);
+  var price=d.price_text?esc(d.price_text)+(d.psf?" <small>· $"+fmt(d.psf)+"/呎</small>":""):"未有標價";
+  return '<article class="card"><div class="body">'
+   +'<a class="card-link" href="'+safeUrl(d.url)+'" rel="noopener" aria-label="睇 '+esc(d.estate)+' 28hse 原頁"><span class="estate">'+esc(d.estate)+'</span> <span class="unit">'+esc(d.unit_desc)+'</span></a>'
+   +'<div class="price">'+price+'</div>'
+   +'<div class="meta">'+meta.map(function(m){return "<span>"+esc(m)+"</span>"}).join("")+'</div>'
+   +(d.note?'<div class="title">備註：'+esc(d.note)+'</div>':"")
+   +'<div class="agency">刊登日期：'+esc(d.date)+(d.agency?' · 代理：'+esc(d.agency):"")+'</div>'
+   +'<span class="print-url">28hse 原頁：'+safeUrl(d.url)+'</span>'
+   +'<a class="btn" href="'+safeUrl(d.url)+'" rel="noopener">一按即入 28hse 原頁 ›</a></div></article>';
+ }).join("");
+}
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();render()});
+document.getElementById("budget").addEventListener("change",function(e){state.budget=e.target.value;render()});
+document.getElementById("sort").addEventListener("change",function(e){state.sort=e.target.value;render()});
+document.getElementById("rooms").addEventListener("click",function(e){
+ var b=e.target.closest(".chip"); if(!b)return;
+ state.rooms=b.getAttribute("data-r");
+ var chips=document.querySelectorAll(".chip");
+ for(var i=0;i<chips.length;i++)chips[i].setAttribute("aria-pressed",chips[i]===b?"true":"false");
+ render();
+});
+render();
+function exportFilename(){
+ var m=document.querySelector(".sub").textContent.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+ var date=m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):"";
+ var filtered=state.q||state.rooms||state.budget;
+ return "元朗私人屋苑新放盤"+(date?"-"+date:"")+(filtered?"-篩選結果":"")+".pdf";
+}
+var lastPdfUrl="";
+function pdfWrap(ctx,text,maxW){
+ var tokens=String(text||"").match(/[A-Za-z0-9][A-Za-z0-9$.,\/_+\-]*|\s+|./g)||[];
+ var lines=[],line="";
+ function pushLine(){if(line.replace(/\s+$/,""))lines.push(line.replace(/\s+$/,""));line="";}
+ for(var i=0;i<tokens.length;i++){
+  var t=tokens[i];
+  if(/^\s+$/.test(t)){if(line&&ctx.measureText(line+" ").width<=maxW)line+=" ";continue;}
+  if(ctx.measureText(line+t).width<=maxW){line+=t;continue;}
+  pushLine();
+  while(ctx.measureText(t).width>maxW&&t.length>1){
+   var cut=t.length-1;
+   while(cut>1&&ctx.measureText(t.slice(0,cut)).width>maxW)cut--;
+   lines.push(t.slice(0,cut));t=t.slice(cut);
+  }
+  line=t;
+ }
+ pushLine();
+ return lines.length?lines:[""];
+}
+function pdfRoundRect(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+function buildPdfBlob(dataUrls){
+ function strBytes(s){var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a;}
+ function b64Bytes(u){
+  var bin=atob(u.slice(u.indexOf(",")+1)),a=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  return a;
+ }
+ var parts=[],offsets=[],len=0;
+ function push(b){parts.push(b);len+=b.length;}
+ function obj(n,body){
+  offsets[n]=len;push(strBytes(n+" 0 obj\n"));push(body);push(strBytes("\nendobj\n"));
+ }
+ var n=dataUrls.length,kids=[];
+ for(var i=0;i<n;i++)kids.push((3+i*3)+" 0 R");
+ push(strBytes("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"));
+ obj(1,strBytes("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,strBytes("<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>"));
+ for(var p=0;p<n;p++){
+  var pageObj=3+p*3,contentObj=4+p*3,imageObj=5+p*3;
+  obj(pageObj,strBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im"+p+" "+imageObj+" 0 R >> >> /Contents "+contentObj+" 0 R >>"));
+  var content="q 595.28 0 0 841.89 0 0 cm /Im"+p+" Do Q\n";
+  obj(contentObj,strBytes("<< /Length "+content.length+" >>\nstream\n"+content+"endstream"));
+  var jpeg=b64Bytes(dataUrls[p]);
+  offsets[imageObj]=len;
+  push(strBytes(imageObj+" 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpeg.length+" >>\nstream\n"));
+  push(jpeg);push(strBytes("\nendstream\nendobj\n"));
+ }
+ var xrefAt=len,count=3+n*3,xref="xref\n0 "+count+"\n0000000000 65535 f \n";
+ for(var o=1;o<count;o++){
+  var off=String(offsets[o]||0);
+  while(off.length<10)off="0"+off;
+  xref+=off+" 00000 n \n";
+ }
+ push(strBytes(xref+"trailer\n<< /Size "+count+" /Root 1 0 R >>\nstartxref\n"+xrefAt+"\n%%EOF\n"));
+ return new Blob(parts,{type:"application/pdf"});
+}
+function generatePdfPages(){
+ var PW=1240,PH=1754,M=90,CW=PW-2*M,BOTTOM=PH-110;
+ var FONT='"PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif';
+ var INK="#17202b",MUT="#5c6b7a",LINE="#dde4ea",ACC="#0b6e4f",PRICE="#b42318";
+ var pages=[],ctx=null,y=M;
+ function newPage(first){
+  var c=document.createElement("canvas");c.width=PW;c.height=PH;
+  ctx=c.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,PW,PH);
+  ctx.textBaseline="top";ctx.textAlign="left";
+  pages.push(c);y=M;
+  if(!first){
+   ctx.font="700 30px "+FONT;ctx.fillStyle=ACC;
+   ctx.fillText(document.querySelector("h1").textContent+"（續）",M,y);
+   y+=52;ctx.fillStyle=LINE;ctx.fillRect(M,y,CW,2);y+=30;
+  }
+ }
+ function drawWrapped(text,font,color,lh,x,maxW){
+  ctx.font=font;ctx.fillStyle=color;
+  var lines=pdfWrap(ctx,text,maxW);
+  for(var i=0;i<lines.length;i++){ctx.fillText(lines[i],x,y);y+=lh;}
+  return lines;
+ }
+ newPage(true);
+ drawWrapped(document.querySelector("h1").textContent,"800 56px "+FONT,INK,68,M,CW);
+ y+=8;
+ drawWrapped(document.querySelector(".sub").textContent,"400 30px "+FONT,MUT,42,M,CW);
+ y+=18;
+ var stats=document.querySelectorAll(".stat"),boxW=(CW-20)/2,boxH=158;
+ for(var si=0;si<stats.length;si++){
+  var bx=M+(si%2)*(boxW+20),by=y+Math.floor(si/2)*(boxH+16);
+  ctx.fillStyle="#f4f6f8";pdfRoundRect(ctx,bx,by,boxW,boxH,18);ctx.fill();
+  ctx.strokeStyle=LINE;ctx.lineWidth=2;pdfRoundRect(ctx,bx,by,boxW,boxH,18);ctx.stroke();
+  var keepY=y;y=by+18;
+  drawWrapped(stats[si].querySelector("b").textContent,"800 40px "+FONT,INK,48,bx+22,boxW-44);
+  drawWrapped(stats[si].querySelector("span").textContent,"400 26px "+FONT,MUT,34,bx+22,boxW-44);
+  y=keepY;
+ }
+ y+=Math.ceil(stats.length/2)*(boxH+16)+10;
+ drawWrapped(document.getElementById("filterSummary").textContent+" · "+document.getElementById("count").textContent,"700 30px "+FONT,ACC,42,M,CW);
+ y+=14;
+ var list=currentList;
+ if(!list.length){
+  drawWrapped("冇符合條件嘅放盤。","400 32px "+FONT,MUT,44,M,CW);
+ }
+ for(var li=0;li<list.length;li++){
+  var d=list[li],meta=[];
+  if(d.area_sqft)meta.push("實用 "+fmt(d.area_sqft)+" 呎");
+  if(d.rooms_text)meta.push(d.rooms_text);
+  if(d.baths_text)meta.push(d.baths_text==="未顯示"?"浴室未顯示":d.baths_text);
+  if(d.direction)meta.push(d.direction==="未顯示"?"座向未顯示":"向"+d.direction);
+  var sections=[
+   {t:(li+1)+". "+d.estate+" "+(d.unit_desc||""),f:"800 37px "+FONT,c:INK,lh:46},
+   {t:(d.price_text||"未有標價")+(d.psf?" · $"+fmt(d.psf)+"/呎":""),f:"800 42px "+FONT,c:PRICE,lh:52},
+   {t:meta.join(" · "),f:"400 30px "+FONT,c:INK,lh:40}
+  ];
+  if(d.note)sections.push({t:"備註："+d.note,f:"400 28px "+FONT,c:MUT,lh:38});
+  sections.push({t:"刊登日期："+d.date+(d.agency?" · 代理："+d.agency:""),f:"400 28px "+FONT,c:MUT,lh:38});
+  sections.push({t:"28hse 原頁："+d.url,f:"400 24px "+FONT,c:MUT,lh:32});
+  var innerW=CW-56,blockH=56;
+  for(var s2=0;s2<sections.length;s2++){
+   ctx.font=sections[s2].f;
+   sections[s2].lines=pdfWrap(ctx,sections[s2].t,innerW);
+   blockH+=sections[s2].lines.length*sections[s2].lh+6;
+  }
+  if(y+blockH>BOTTOM)newPage(false);
+  ctx.fillStyle="#ffffff";pdfRoundRect(ctx,M,y,CW,blockH,20);ctx.fill();
+  ctx.strokeStyle=LINE;ctx.lineWidth=2;pdfRoundRect(ctx,M,y,CW,blockH,20);ctx.stroke();
+  y+=28;
+  for(var s3=0;s3<sections.length;s3++){
+   ctx.font=sections[s3].f;ctx.fillStyle=sections[s3].c;
+   for(var ln=0;ln<sections[s3].lines.length;ln++){ctx.fillText(sections[s3].lines[ln],M+28,y);y+=sections[s3].lh;}
+   y+=6;
+  }
+  y+=28+24;
+ }
+ var notes=document.querySelectorAll(".notes li");
+ if(notes.length){
+  if(y+120>BOTTOM)newPage(false);
+  y+=10;drawWrapped("資料說明","800 38px "+FONT,INK,50,M,CW);y+=8;
+  for(var ni=0;ni<notes.length;ni++){
+   ctx.font="400 28px "+FONT;
+   var nlines=pdfWrap(ctx,"• "+notes[ni].textContent,CW);
+   if(y+nlines.length*40>BOTTOM)newPage(false);
+   ctx.font="400 28px "+FONT;ctx.fillStyle=MUT;
+   for(var nl=0;nl<nlines.length;nl++){ctx.fillText(nlines[nl],M,y);y+=40;}
+   y+=12;
+  }
+ }
+ for(var fp=0;fp<pages.length;fp++){
+  var fctx=pages[fp].getContext("2d");
+  fctx.font="400 24px "+FONT;fctx.fillStyle=MUT;fctx.textAlign="center";fctx.textBaseline="top";
+  fctx.fillText("第 "+(fp+1)+" / "+pages.length+" 頁",PW/2,PH-64);
+ }
+ return pages.map(function(c){return c.toDataURL("image/jpeg",0.85);});
+}
+function exportPdf(){
+ var btn=document.getElementById("exportPdf");
+ var status=document.getElementById("exportStatus");
+ var panel=document.getElementById("exportPanel");
+ btn.disabled=true;
+ status.textContent="正在產生 PDF，請稍等…";
+ setTimeout(function(){
+  try{
+   var dataUrls=generatePdfPages();
+   var blob=buildPdfBlob(dataUrls);
+   if(lastPdfUrl&&window.URL&&URL.revokeObjectURL)URL.revokeObjectURL(lastPdfUrl);
+   lastPdfUrl=URL.createObjectURL(blob);
+   lastPdfBlob=blob;lastPdfName=exportFilename();
+   var dl=document.getElementById("downloadPdf");
+   dl.href=lastPdfUrl;
+   dl.setAttribute("download",lastPdfName);
+   var shareBtn=document.getElementById("sharePdf");
+   shareBtn.hidden=!(navigator.share&&window.File);
+   document.getElementById("exportPanelTitle").textContent="PDF 已產生（共 "+dataUrls.length+" 頁）";
+   document.getElementById("exportPreview").innerHTML=dataUrls.map(function(u,i){
+    return '<img src="'+u+'" alt="PDF 第 '+(i+1)+' 頁預覽">';
+   }).join("");
+   panel.hidden=false;
+   status.textContent="PDF 已產生（"+document.getElementById("count").textContent+"，共 "+dataUrls.length+" 頁），正在開啟；如果冇彈出，請撳下面「一按開啟／下載 PDF」或「分享／儲存 PDF」。";
+   if(panel.scrollIntoView)panel.scrollIntoView({behavior:"smooth",block:"start"});
+   dl.click();
+  }catch(err){
+   status.textContent="導出失敗，請再按「導出PDF」重試。";
+  }
+  btn.disabled=false;
+ },60);
+}
+var lastPdfBlob=null,lastPdfName="";
+document.getElementById("sharePdf").addEventListener("click",function(){
+ var status=document.getElementById("exportStatus");
+ if(!lastPdfBlob||!navigator.share)return;
+ try{
+  var file=new File([lastPdfBlob],lastPdfName,{type:"application/pdf"});
+  if(navigator.canShare&&!navigator.canShare({files:[file]}))throw new Error("cannot share file");
+  navigator.share({files:[file],title:lastPdfName}).then(function(){
+   status.textContent="已開啟分享選單，可儲存 PDF 或傳送俾其他人。";
+  },function(err){
+   if(err&&err.name!=="AbortError")status.textContent="分享未成功，請長按下面預覽圖儲存。";
+  });
+ }catch(err){
+  status.textContent="呢部手機唔支援直接分享 PDF，請撳「下載／開啟 PDF」或長按預覽圖儲存。";
+ }
+});
+document.getElementById("downloadPdf").addEventListener("click",function(){
+ document.getElementById("exportStatus").textContent="正在開啟 PDF；如果冇反應，請撳「分享／儲存 PDF」或長按下面預覽圖儲存。";
+});
+document.getElementById("exportPdf").addEventListener("click",exportPdf);
+</script>
+</body></html>
