@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>中原元朗每日新增放盤公開版</title>
+<style>
+  :root{
+    --bg:#f6f1f1; --surface:#ffffff; --surface-2:#fdf6f5;
+    --ink:#2b1719; --muted:#6f5a5d; --faint:#9a8285;
+    --line:#ead9da; --line-strong:#dcbcbe;
+    --brand:#b42318; --brand-deep:#7f0d1d; --brand-soft:#fdecec;
+    --accent:#b42318; --accent-soft:#fdecec;
+    --amber:#b42318; --amber-soft:#fdecec;
+    --up:#c8102e; --down:#1a7f4b;
+    --shadow:0 1px 2px rgba(80,20,24,.05),0 8px 24px -16px rgba(80,20,24,.24);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171011; --surface:#221619; --surface-2:#2a1c1f;
+      --ink:#f6e9ea; --muted:#c4a8ab; --faint:#9c7f83;
+      --line:#3d262a; --line-strong:#55343a;
+      --brand:#ff8a7a; --brand-deep:#4a1016; --brand-soft:#3a1a1e;
+      --accent:#ff8a7a; --accent-soft:#3a1a1e;
+      --amber:#ff8a7a; --amber-soft:#3a1a1e;
+      --up:#ff8a7a; --down:#4cc38a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Hiragino Sans CNS",system-ui,sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 48px}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(150deg,var(--brand-deep),#a31621 62%,#c8102e);
+    color:#fff5f4; margin:0 -16px; padding:30px 16px 26px;
+  }
+  @media (prefers-color-scheme: dark){
+    header{background:linear-gradient(150deg,#4a1016,#6d1420 62%,#8c1a28)}
+  }
+  .head-inner{max-width:1028px;margin:0 auto}
+  .kicker{font-size:.82rem;letter-spacing:.14em;color:#ffc9c2;margin:0 0 8px;font-weight:600}
+  h1{font-size:clamp(1.55rem,5.4vw,2.35rem);line-height:1.22;margin:0;font-weight:800;letter-spacing:.01em}
+  .lede{margin:10px 0 0;color:#ffe0db;font-size:.98rem;max-width:44em}
+  .head-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{
+    font-size:.82rem;padding:5px 11px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.38);color:#fff0ee;background:rgba(255,255,255,.08);
+    white-space:nowrap;
+  }
+  .tag b{color:#ffd9a8;font-weight:700}
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid;gap:10px;margin-top:18px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0;
+  }
+  .stat .label{font-size:.85rem;color:var(--brand);font-weight:700;display:flex;align-items:center;gap:6px}
+  .stat .value{
+    font-size:2rem;line-height:1.15;font-weight:800;margin-top:4px;
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere;
+  }
+  .stat .value small{font-size:.95rem;font-weight:600;color:var(--muted);margin-left:4px}
+  .stat .note{font-size:.8rem;color:var(--faint);margin-top:3px}
+  .stat.hero{
+    grid-column:1/-1;background:var(--brand-soft);border-color:var(--line-strong);
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;
+  }
+  .stat.hero .value{font-size:clamp(2.6rem,9vw,3.6rem);color:var(--brand)}
+  @media (prefers-color-scheme: dark){ .stat.hero .value{color:var(--brand)} }
+  .stat.hero .side{color:var(--muted);font-size:.9rem;max-width:26em}
+  .stat .value.dim{color:var(--faint)}
+  .stat .value.pos{color:var(--up)} .stat .value.neg{color:var(--down)}
+  .stat.wide{grid-column:1/-1}
+  .stat.wide .value{font-size:1.28rem;font-weight:700;padding-top:6px}
+  @media (min-width:760px){
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .stat.hero{grid-column:span 2;grid-row:span 2;align-content:center}
+    .stat.wide{grid-column:span 2}
+  }
+  .stats-note{font-size:.85rem;color:var(--muted);margin:10px 2px 0}
+
+  /* ---------- section headings ---------- */
+  h2{font-size:1.22rem;margin:34px 0 4px;font-weight:800;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  h2 .count{font-size:.88rem;font-weight:700;color:var(--brand)}
+  .section-sub{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+
+  /* ---------- controls ---------- */
+  .controls{
+    display:grid;gap:10px;grid-template-columns:1fr;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px;box-shadow:var(--shadow);
+  }
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field label{font-size:.8rem;font-weight:700;color:var(--brand);letter-spacing:.04em}
+  .field input,.field select{
+    min-height:44px;width:100%;padding:9px 12px;font-size:1rem;font-family:inherit;
+    color:var(--ink);background:var(--surface-2);
+    border:1px solid var(--line-strong);border-radius:10px;appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23b42318' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+  @media (min-width:680px){
+    .controls{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr)}
+  }
+
+  /* ---------- listing groups ---------- */
+  .day-group{margin-top:22px}
+  .day-head{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding-bottom:8px;border-bottom:2px solid var(--brand);margin-bottom:12px;
+  }
+  .day-head .date{font-size:1.05rem;font-weight:800}
+  .day-head .dow{color:var(--muted);font-size:.88rem}
+  .day-head .n{
+    margin-left:auto;font-size:.82rem;font-weight:700;color:var(--brand);
+    background:var(--brand-soft);border-radius:999px;padding:3px 11px;white-space:nowrap;
+  }
+  .cards{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:680px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:980px){ .cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:15px 16px;box-shadow:var(--shadow);min-width:0;
+  }
+  .card .estate{font-size:1.08rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+  .card .unit{color:var(--muted);font-size:.9rem;margin-top:2px;overflow-wrap:anywhere}
+  .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{
+    font-size:.8rem;font-weight:600;padding:3px 9px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  }
+  .chip.rooms{color:var(--brand);background:var(--brand-soft);border-color:transparent}
+  .card .figures{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    margin-top:13px;padding-top:12px;border-top:1px dashed var(--line);
+  }
+  .fig{min-width:0}
+  .fig .fl{font-size:.74rem;color:var(--faint);font-weight:600;white-space:nowrap}
+  .fig .fv{font-size:1.02rem;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .fig .fv small{font-size:.76rem;font-weight:600;color:var(--muted)}
+  .fig.price .fv{color:var(--accent)}
+  .card .added{font-size:.78rem;color:var(--faint);margin-top:10px}
+  .card a.card-link{
+    margin-top:12px;display:flex;align-items:center;justify-content:center;min-height:44px;
+    border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;
+    -webkit-tap-highlight-color:transparent;
+  }
+  @media (prefers-color-scheme: dark){ .card a.card-link{color:#2b1719} }
+  .card a.card-link:active{transform:scale(.98);filter:brightness(.92)}
+  /* 原頁網址只在列印時顯示；畫面上唔使複製，撳按鈕一按即入 */
+  .print-url{display:none}
+
+  /* ---------- empty / no-result ---------- */
+  .empty{
+    margin-top:16px;background:var(--surface);border:1.5px dashed var(--line-strong);
+    border-radius:var(--radius);padding:38px 22px;text-align:center;
+  }
+  .empty .icon{
+    width:56px;height:56px;margin:0 auto 14px;border-radius:16px;
+    background:var(--amber-soft);display:flex;align-items:center;justify-content:center;
+  }
+  .empty .icon svg{width:28px;height:28px;stroke:var(--amber)}
+  .empty .big{font-size:1.14rem;font-weight:800;line-height:1.45;margin:0}
+  .empty .small{color:var(--muted);font-size:.92rem;margin:9px auto 0;max-width:34em}
+  .empty .next{
+    display:inline-block;margin-top:16px;font-size:.88rem;font-weight:700;
+    color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:7px 16px;
+  }
+
+  /* ---------- scope / method ---------- */
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);margin-top:14px;
+  }
+  .panel dl{margin:0;display:grid;gap:14px}
+  @media (min-width:680px){ .panel dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px} }
+  .panel dt{font-weight:800;font-size:.95rem;margin-bottom:4px}
+  .panel dd{margin:0;color:var(--muted);font-size:.92rem}
+  .panel dd b{color:var(--ink);font-weight:700}
+  .key{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
+    padding:1px 6px;overflow-wrap:anywhere;
+  }
+  footer{margin-top:30px;color:var(--faint);font-size:.82rem;text-align:center;line-height:1.7}
+
+  /* ---------- export PDF ---------- */
+  .export-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+  .export-btn{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;
+    border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+    min-height:48px;padding:12px 22px;font-size:1rem;line-height:1.2;
+    background:#ffffff;color:#a31621;box-shadow:0 6px 18px -6px rgba(0,0,0,.45);
+  }
+  .export-btn svg{width:20px;height:20px;stroke:currentColor;flex:none}
+  .export-btn:active{transform:translateY(1px)}
+  .export-btn:focus-visible{outline:3px solid #ffd9a8;outline-offset:2px}
+  .export-btn:disabled{opacity:.65;cursor:wait}
+  .export-hint{color:#ffe0db;font-size:.88rem}
+  .export-fab{
+    position:fixed;right:16px;z-index:40;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:#b42318;color:#ffffff;border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 10px 26px -8px rgba(80,20,24,.65);
+  }
+  #export-meta{
+    display:none;margin:14px 0 0;padding:10px 14px;border-radius:10px;
+    background:var(--brand-soft);border:1px solid var(--line-strong);
+    color:var(--ink);font-size:.9rem;
+  }
+  .export-btn:active{transform:scale(.98);filter:brightness(.92)}
+  .export-status{
+    display:none;margin:14px 0 0;padding:11px 14px;border-radius:10px;
+    background:var(--brand-soft);border:1px solid var(--line-strong);
+    color:var(--ink);font-size:.95rem;font-weight:700;
+  }
+  .export-status.show{display:block}
+  .export-panel{
+    background:var(--surface);border:2px solid var(--brand);border-radius:var(--radius);
+    padding:16px;margin:14px 0 4px;box-shadow:var(--shadow);
+  }
+  .export-panel[hidden]{display:none}
+  .export-panel h2{font-size:1.12rem;margin:0 0 6px}
+  .export-panel p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0 0 12px}
+  a.download-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+    border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;
+    font-size:1.05rem;font-weight:800;padding:12px 20px;
+  }
+  @media (prefers-color-scheme: dark){ a.download-btn{color:#2b1719} }
+  a.download-btn:active{transform:scale(.98);filter:brightness(.92)}
+  .export-preview{margin-top:14px;display:grid;gap:12px}
+  .export-preview img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+  /* ---------- print / save as PDF ---------- */
+  @page{size:A4;margin:12mm}
+  @media print{
+    :root{
+      --bg:#ffffff; --surface:#ffffff; --surface-2:#fdf6f5;
+      --ink:#2b1719; --muted:#6f5a5d; --faint:#9a8285;
+      --line:#ead9da; --line-strong:#dcbcbe;
+      --brand:#b42318; --brand-deep:#7f0d1d; --brand-soft:#fdecec;
+      --accent:#b42318; --accent-soft:#fdecec;
+      --amber:#b42318; --amber-soft:#fdecec;
+      --up:#c8102e; --down:#1a7f4b;
+      --shadow:none;
+    }
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    html,body{background:#ffffff !important}
+    body{padding-bottom:0;font-size:11pt}
+    .wrap{max-width:none;padding:0}
+    header{
+      margin:0;padding:18px 20px 16px;border-radius:12px;
+      background:linear-gradient(150deg,#7f0d1d,#a31621 62%,#c8102e) !important;
+    }
+    h1{font-size:22pt}
+    .export-row,.export-fab,.controls,.export-status,.export-panel,.card a.card-link{display:none !important}
+    .print-url{display:block;margin-top:8px;font-size:.76rem;color:var(--muted);word-break:break-all;line-height:1.45}
+    #export-meta{display:block}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .stat.hero{grid-column:span 2;grid-row:span 2;align-content:center}
+    .stat.hero .value{font-size:32pt;color:#b42318}
+    .stat.wide{grid-column:span 2}
+    .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{padding:12px 13px}
+    .panel dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .card,.stat,.empty,.panel,.day-head,h2{break-inside:avoid;page-break-inside:avoid}
+    .day-head,h2{break-after:avoid;page-break-after:avoid}
+    .stat,.card,.panel,.empty{box-shadow:none}
+    footer{margin-top:18px}
+  }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8102e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="中原元朗每日新增放盤公開版">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('install-app');if(b)b.style.display='block';});
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=document.createElement('button');b.id='install-app';b.textContent='安裝到桌面';b.style.cssText='display:none;position:fixed;right:16px;bottom:16px;z-index:9999;background:#c8102e;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+ b.onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;b.style.display='none';}};
+ document.body.appendChild(b);
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+ if(!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)){b.textContent='加入主畫面：分享 → 加入主畫面';b.style.display='block';b.onclick=()=>alert('請按 Safari 下方「分享」按鈕，再選「加入主畫面」，名稱會顯示為「中原元朗每日新增放盤公開版」。');}
+});
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="head-inner">
+      <p class="kicker">中原地產 · 元朗區 · 私人住宅買賣</p>
+      <h1>中原元朗每日新增放盤公開版</h1>
+      <p class="lede">每天早上 9:00 追蹤中原地產全元朗 12 分區私人住宅買賣網盤，列出當日新增放盤，並顯示總網盤與昨天的增減。累積資料保留最近 7 天（包括當日）。</p>
+      <div class="head-tags">
+        <span class="tag">每天 <b>早上 9:00</b> 更新</span>
+        <span class="tag">保留最近 <b>7 天</b></span>
+        <span class="tag">不包括天水圍、加州花園、加州豪園、錦繡花園</span>
+        <span class="tag"><b>一按即入</b>：原頁同 PDF 撳一下直接開，唔使複製連結</span>
+      </div>
+      <div class="export-row">
+        <button type="button" class="export-btn" data-export-pdf><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>導出 PDF</button>
+        <span class="export-hint">撳一下即時產生並開啟／下載 PDF（包括目前搜尋／篩選結果、統計及列表），唔使複製連結。</span>
+      </div>
+    </div>
+  </header>
+
+  <p class="export-status" id="exportStatus" role="status" aria-live="polite"></p>
+  <section class="export-panel" id="exportPanel" hidden aria-label="PDF 導出結果">
+    <h2 id="exportPanelTitle">PDF 已產生</h2>
+    <p>PDF 已經自動開啟／下載。如果未有彈出，撳下面紅色按鈕，一按即入；下面亦有每頁預覽圖可以直接睇。</p>
+    <a class="download-btn" id="downloadPdf" href="#" target="_blank" rel="noopener" download>⬇ 開啟／下載 PDF</a>
+    <div class="export-preview" id="exportPreview"></div>
+  </section>
+
+  <!-- ===== 統計卡（每日更新區：改以下數字即可） ===== -->
+  <section class="stats" aria-label="每日統計">
+    <div class="stat hero">
+      <div>
+        <div class="label">今日總網盤</div>
+        <div class="value">3,627<small>個</small></div>
+      </div>
+      <p class="side">2026 年 12 月 17 日總數：中原網站「全元朗 12 分區＋買樓＋私人住宅＋最新放盤」顯示總數，與昨天相同。</p>
+    </div>
+    <div class="stat">
+      <div class="label">昨天總數</div>
+      <div class="value">3,627<small>個</small></div>
+      <div class="note">2026 年 12 月 16 日</div>
+    </div>
+    <div class="stat">
+      <div class="label">正負差</div>
+      <div class="value">0</div>
+      <div class="note">與昨天相同</div>
+    </div>
+    <div class="stat">
+      <div class="label">今日新增</div>
+      <div class="value">0<small>個</small></div>
+      <div class="note">今日暫無新增</div>
+    </div>
+    <div class="stat wide">
+      <div class="label">更新日期時間</div>
+      <div class="value">2026 年 12 月 17 日（星期四）09:05</div>
+      <div class="note">收集時間 08:58–09:05；下次更新：2026 年 12 月 18 日早上 9:00</div>
+    </div>
+  </section>
+  <p class="stats-note">正負差是總網盤的淨增減，與「今日新增」數量未必相同：同一天亦可能有放盤下架或售出。</p>
+
+  <!-- ===== 新增放盤列表 ===== -->
+  <h2>每日新增放盤 <span class="count" id="result-count"></span></h2>
+  <p class="section-sub">按新增日期分組，只保留最近 7 天（包括當日）。可搜尋屋苑、按房數篩選，並按售價、實用呎價或實用面積排序。</p>
+
+  <div class="controls" role="search">
+    <div class="field">
+      <label for="q">搜尋屋苑</label>
+      <input id="q" type="search" placeholder="例如：形點、Grand Yoho、蝶翠峰" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="rooms">房數</label>
+      <select id="rooms">
+        <option value="">全部房數</option>
+        <option value="開放式">開放式</option>
+        <option value="1房">1 房</option>
+        <option value="2房">2 房</option>
+        <option value="3房">3 房</option>
+        <option value="4房或以上">4 房或以上</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">排序</label>
+      <select id="sort">
+        <option value="date-desc">新增日期（新至舊）</option>
+        <option value="price-asc">售價（低至高）</option>
+        <option value="price-desc">售價（高至低）</option>
+        <option value="psf-asc">實用呎價（低至高）</option>
+        <option value="psf-desc">實用呎價（高至低）</option>
+        <option value="area-asc">實用面積（細至大）</option>
+        <option value="area-desc">實用面積（大至細）</option>
+      </select>
+    </div>
+  </div>
+
+  <p id="export-meta" aria-hidden="true"></p>
+
+  <div id="list"></div>
+
+  <!-- ===== 範圍與判定方法 ===== -->
+  <h2>範圍與判定方法</h2>
+  <div class="panel">
+    <dl>
+      <div>
+        <dt>追蹤範圍</dt>
+        <dd>中原地產<b>全元朗 12 分區</b>（屏山、元朗南新發展、流浮山、橫洲、朗屏、元朗站、元朗市中心、十八鄉、元朗東南、八鄉南、八鄉北、錦田）＋<b>買樓＋私人住宅＋最新放盤</b>；<b>不包括</b>天水圍及加州花園、加州豪園、錦繡花園。固定入口含「<b>開揚度 20-92</b>」篩選，頭 10 頁實際只出現<b>元朗站、元朗東南</b>兩分區放盤，保持現狀，只追蹤現時範圍。</dd>
+      </div>
+      <div>
+        <dt>更新與保留</dt>
+        <dd>每天<b>早上 9:00</b> 更新一次，掃描最新放盤<b>頭 10 頁共 240 項</b>逐日比對。新增放盤累積保留<b>最近 7 天（包括當日）</b>，超過 7 天的紀錄會移除。</dd>
+      </div>
+      <div>
+        <dt>如何判定新增</dt>
+        <dd>網站不顯示上架日期、列表卡不顯示物業編號，故以 <span class="key">屋苑|座|樓層|室|實用面積</span> 複合鍵與已知鍵比對，之前未出現的單位列為當日新增；<b>售價不入鍵，改價不算新增</b>。同一單位可能有多個放盤／多個鍵；頭 10 頁以外、後來進入頭 10 頁的鍵，亦可能被判為新增。</dd>
+      </div>
+    </dl>
+  </div>
+
+  <footer>
+    資料來源：中原地產網站（全元朗 12 分區＋買樓＋私人住宅）<br />
+    放盤資料以中原地產網站即時顯示為準，本頁只作整理參考。
+  </footer>
+</div>
+
+<button type="button" class="export-btn export-fab" data-export-pdf><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>導出 PDF</button>
+
+<script>
+  /* ===== 每日更新區 =====
+     新增放盤填入以下陣列即可，欄位：
+     { added:"2026-12-17", estate:"屋苑", block:"座", floor:"樓層", unit:"室",
+       district:"分區", rooms:"2房", area:實用面積呎, price:售價萬, psf:實用呎價, url:"https://…" }
+     rooms 只用：開放式 / 1房 / 2房 / 3房 / 4房或以上
+     2026-12-17 及 2026-12-16 新增均為 0，不展示基準放盤，故陣列為空。 */
+  var LISTINGS = [];
+
+  var CURRENT = { items: [], sortKey: "date-desc" };
+  var WEEKDAYS = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtNum(n){
+    return (n == null || n === "" || isNaN(n)) ? "—" : Number(n).toLocaleString("en-HK");
+  }
+  function parseDate(iso){
+    var p = String(iso).split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmtDate(iso){
+    var d = parseDate(iso);
+    return d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+  }
+  function roomMatch(item, wanted){
+    if (!wanted) return true;
+    return String(item.rooms || "") === wanted;
+  }
+
+  var SORTS = {
+    "date-desc":  function(a,b){ return b.added < a.added ? -1 : b.added > a.added ? 1 : 0; },
+    "price-asc":  function(a,b){ return (a.price||0) - (b.price||0); },
+    "price-desc": function(a,b){ return (b.price||0) - (a.price||0); },
+    "psf-asc":    function(a,b){ return (a.psf||0) - (b.psf||0); },
+    "psf-desc":   function(a,b){ return (b.psf||0) - (a.psf||0); },
+    "area-asc":   function(a,b){ return (a.area||0) - (b.area||0); },
+    "area-desc":  function(a,b){ return (b.area||0) - (a.area||0); }
+  };
+
+  function cardHtml(it){
+    var unitParts = [it.block, it.floor, it.unit].filter(Boolean).join(" · ");
+    return '<article class="card">'
+      + '<div class="estate">' + esc(it.estate) + '</div>'
+      + (unitParts ? '<div class="unit">' + esc(unitParts) + '</div>' : '')
+      + '<div class="meta">'
+      +   (it.district ? '<span class="chip">' + esc(it.district) + '</span>' : '')
+      +   (it.rooms ? '<span class="chip rooms">' + esc(it.rooms) + '</span>' : '')
+      + '</div>'
+      + '<div class="figures">'
+      +   '<div class="fig price"><div class="fl">售價</div><div class="fv">' + fmtNum(it.price) + '<small> 萬</small></div></div>'
+      +   '<div class="fig"><div class="fl">實用面積</div><div class="fv">' + fmtNum(it.area) + '<small> 呎</small></div></div>'
+      +   '<div class="fig"><div class="fl">實用呎價</div><div class="fv">$' + fmtNum(it.psf) + '</div></div>'
+      + '</div>'
+      + '<div class="added">新增日期：' + esc(fmtDate(it.added)) + '</div>'
+      + (it.url && /^https:\/\//.test(it.url)
+          ? '<div class="print-url">中原原頁：' + esc(it.url) + '</div>'
+            + '<a class="card-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">睇中原原頁（一按即入）›</a>'
+          : '')
+      + '</article>';
+  }
+
+  function emptyHtml(filtered){
+    if (filtered) {
+      return '<div class="empty">'
+        + '<p class="big">沒有符合條件的新增放盤</p>'
+        + '<p class="small">請更改搜尋字眼或房數篩選，再試一次。</p>'
+        + '</div>';
+    }
+    return '<div class="empty">'
+      + '<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 14v4M10 16h4"/></svg></div>'
+      + '<p class="big">最近 7 天暫無新增放盤</p>'
+      + '<p class="small">2026 年 12 月 17 日新增 0 項，2026 年 12 月 16 日新增 0 項。每天早上 9:00 逐日比對，真正新增的放盤會按新增日期列在此處，只保留最近 7 天（包括當日）；基準放盤不作展示。</p>'
+      + '<span class="next">下次更新：2026 年 12 月 18 日早上 9:00</span>'
+      + '</div>';
+  }
+
+  function render(){
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var rooms = document.getElementById("rooms").value;
+    var sortKey = document.getElementById("sort").value;
+    var listEl = document.getElementById("list");
+    var countEl = document.getElementById("result-count");
+
+    var items = LISTINGS.filter(function(it){
+      if (q && String(it.estate || "").toLowerCase().indexOf(q) === -1) return false;
+      return roomMatch(it, rooms);
+    });
+    CURRENT = { items: items.slice(), sortKey: sortKey };
+
+    if (!LISTINGS.length) {
+      countEl.textContent = "（最近 7 天共 0 個）";
+      listEl.innerHTML = emptyHtml(false);
+      return;
+    }
+    if (!items.length) {
+      countEl.textContent = "（沒有符合條件的放盤）";
+      listEl.innerHTML = emptyHtml(true);
+      return;
+    }
+
+    countEl.textContent = "（顯示 " + items.length + " 個）";
+
+    if (sortKey === "date-desc") {
+      /* 按新增日期分組，新至舊 */
+      var groups = {}, order = [];
+      items.slice().sort(SORTS["date-desc"]).forEach(function(it){
+        if (!groups[it.added]) { groups[it.added] = []; order.push(it.added); }
+        groups[it.added].push(it);
+      });
+      listEl.innerHTML = order.map(function(date){
+        var d = parseDate(date);
+        return '<section class="day-group">'
+          + '<div class="day-head"><span class="date">' + esc(fmtDate(date)) + '</span>'
+          + '<span class="dow">' + WEEKDAYS[d.getDay()] + '</span>'
+          + '<span class="n">新增 ' + groups[date].length + ' 個</span></div>'
+          + '<div class="cards">' + groups[date].map(cardHtml).join("") + '</div>'
+          + '</section>';
+      }).join("");
+    } else {
+      listEl.innerHTML = '<section class="day-group"><div class="cards">'
+        + items.slice().sort(SORTS[sortKey]).map(cardHtml).join("")
+        + '</div></section>';
+    }
+  }
+
+  ["q","rooms","sort"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  });
+  render();
+</script>
+
+<script>
+  /* ===== 導出 PDF（頁內自行產生，不依賴任何外部工具）=====
+     一按即入：撳「導出 PDF」後即時（同一按壓內）用 canvas 逐頁畫出目前
+     顯示內容（統計、搜尋／篩選結果、列表、範圍與判定方法），砌成 PDF
+     後自動開啟／下載，唔使複製連結、唔使再撳第二次。面板同時顯示
+     「開啟／下載 PDF」按鈕和每頁預覽圖作後備。 */
+  (function(){
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-export-pdf]"));
+    var statusEl = document.getElementById("exportStatus");
+    var panel = document.getElementById("exportPanel");
+    var lastPdfUrl = "";
+
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    function selectedText(id){
+      var el = document.getElementById(id);
+      return el.options[el.selectedIndex].text;
+    }
+    function filterSummary(){
+      var q = document.getElementById("q").value.trim();
+      var count = document.getElementById("result-count").textContent.replace(/[（）]/g, "");
+      var now = new Date();
+      var stamp = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate())
+        + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+      return "導出條件：" + (q ? "搜尋「" + q + "」" : "未有搜尋字眼")
+        + " · 房數：" + selectedText("rooms")
+        + " · 排序：" + selectedText("sort")
+        + (count ? " · " + count : "")
+        + " · 導出時間：" + stamp;
+    }
+    function updateMeta(){
+      document.getElementById("export-meta").textContent = filterSummary();
+    }
+    window.addEventListener("beforeprint", updateMeta);
+
+    function fileName(){
+      var m = document.body.textContent.match(/更新日期時間\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+      var d = m ? m[1] + "-" + pad(Number(m[2])) + "-" + pad(Number(m[3])) : "";
+      var q = document.getElementById("q").value.trim();
+      var rooms = document.getElementById("rooms").value;
+      return "中原元朗每日新增放盤公開版" + (d ? "-" + d : "")
+        + ((q || rooms) ? "-篩選結果" : "") + ".pdf";
+    }
+
+    function pdfWrap(ctx, text, maxW){
+      var tokens = String(text || "").match(/[A-Za-z0-9][A-Za-z0-9$.,\/_+\-]*|\s+|./g) || [];
+      var lines = [], line = "";
+      function pushLine(){ if (line.replace(/\s+$/, "")) lines.push(line.replace(/\s+$/, "")); line = ""; }
+      for (var i = 0; i < tokens.length; i++){
+        var t = tokens[i];
+        if (/^\s+$/.test(t)){ if (line && ctx.measureText(line + " ").width <= maxW) line += " "; continue; }
+        if (ctx.measureText(line + t).width <= maxW){ line += t; continue; }
+        pushLine();
+        while (ctx.measureText(t).width > maxW && t.length > 1){
+          var cut = t.length - 1;
+          while (cut > 1 && ctx.measureText(t.slice(0, cut)).width > maxW) cut--;
+          lines.push(t.slice(0, cut)); t = t.slice(cut);
+        }
+        line = t;
+      }
+      pushLine();
+      return lines.length ? lines : [""];
+    }
+    function pdfRoundRect(ctx, x, y, w, h, r){
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    }
+    function buildPdfBlob(dataUrls){
+      function strBytes(s){ var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; }
+      function b64Bytes(u){
+        var bin = atob(u.slice(u.indexOf(",") + 1)), a = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+        return a;
+      }
+      var parts = [], offsets = [], len = 0;
+      function push(b){ parts.push(b); len += b.length; }
+      function obj(n, body){
+        offsets[n] = len; push(strBytes(n + " 0 obj\n")); push(body); push(strBytes("\nendobj\n"));
+      }
+      var n = dataUrls.length, kids = [];
+      for (var i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
+      push(strBytes("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"));
+      obj(1, strBytes("<< /Type /Catalog /Pages 2 0 R >>"));
+      obj(2, strBytes("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>"));
+      for (var p = 0; p < n; p++){
+        var pageObj = 3 + p * 3, contentObj = 4 + p * 3, imageObj = 5 + p * 3;
+        obj(pageObj, strBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im" + p + " " + imageObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>"));
+        var content = "q 595.28 0 0 841.89 0 0 cm /Im" + p + " Do Q\n";
+        obj(contentObj, strBytes("<< /Length " + content.length + " >>\nstream\n" + content + "endstream"));
+        var jpeg = b64Bytes(dataUrls[p]);
+        offsets[imageObj] = len;
+        push(strBytes(imageObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n"));
+        push(jpeg); push(strBytes("\nendstream\nendobj\n"));
+      }
+      var xrefAt = len, count = 3 + n * 3, xref = "xref\n0 " + count + "\n0000000000 65535 f \n";
+      for (var o = 1; o < count; o++){
+        var off = String(offsets[o] || 0);
+        while (off.length < 10) off = "0" + off;
+        xref += off + " 00000 n \n";
+      }
+      push(strBytes(xref + "trailer\n<< /Size " + count + " /Root 1 0 R >>\nstartxref\n" + xrefAt + "\n%%EOF\n"));
+      return new Blob(parts, { type: "application/pdf" });
+    }
+
+    function generatePdfPages(){
+      var PW = 1240, PH = 1754, M = 90, CW = PW - 2 * M, BOTTOM = PH - 110;
+      var FONT = '"PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif';
+      var INK = "#2b1719", MUT = "#6f5a5d", LINE = "#ead9da", BRAND = "#b42318", SOFT = "#fdf6f5";
+      var pages = [], ctx = null, y = M;
+      var title = document.querySelector("h1").textContent;
+      function newPage(first){
+        var c = document.createElement("canvas"); c.width = PW; c.height = PH;
+        ctx = c.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, PW, PH);
+        ctx.textBaseline = "top"; ctx.textAlign = "left";
+        pages.push(c); y = M;
+        if (!first){
+          ctx.font = "700 30px " + FONT; ctx.fillStyle = BRAND;
+          ctx.fillText(title + "（續）", M, y);
+          y += 52; ctx.fillStyle = LINE; ctx.fillRect(M, y, CW, 2); y += 30;
+        }
+      }
+      function linesOf(text, font, maxW){ ctx.font = font; return pdfWrap(ctx, text, maxW); }
+      function drawLines(lines, font, color, lh, x){
+        ctx.font = font; ctx.fillStyle = color;
+        for (var i = 0; i < lines.length; i++){ ctx.fillText(lines[i], x, y); y += lh; }
+      }
+      function drawWrapped(text, font, color, lh, x, maxW){
+        drawLines(linesOf(text, font, maxW), font, color, lh, x);
+      }
+      /* 量度一段文字高度，不夠位就開新頁（避免截斷） */
+      function ensure(text, font, lh, maxW, extra){
+        var h = linesOf(text, font, maxW).length * lh + (extra || 0);
+        if (y + h > BOTTOM) newPage(false);
+      }
+
+      newPage(true);
+      drawWrapped(document.querySelector(".kicker").textContent, "700 28px " + FONT, BRAND, 38, M, CW);
+      y += 6;
+      drawWrapped(title, "800 54px " + FONT, INK, 66, M, CW);
+      y += 8;
+      drawWrapped(document.querySelector(".lede").textContent, "400 30px " + FONT, MUT, 42, M, CW);
+      y += 16;
+      drawWrapped(filterSummary(), "700 28px " + FONT, BRAND, 40, M, CW);
+      y += 18;
+
+      /* 統計卡：逐張畫框，唔夠位開新頁 */
+      var stats = document.querySelectorAll(".stats .stat");
+      for (var si = 0; si < stats.length; si++){
+        var label = stats[si].querySelector(".label").textContent;
+        var value = stats[si].querySelector(".value").textContent.replace(/\s+/g, " ").trim();
+        var noteEl = stats[si].querySelector(".note") || stats[si].querySelector(".side");
+        var note = noteEl ? noteEl.textContent.replace(/\s+/g, " ").trim() : "";
+        var innerW = CW - 56;
+        var vLines = linesOf(value, "800 46px " + FONT, innerW);
+        var nLines = note ? linesOf(note, "400 28px " + FONT, innerW) : [];
+        var boxH = 28 + 38 + vLines.length * 56 + (nLines.length ? 6 + nLines.length * 38 : 0) + 28;
+        if (y + boxH > BOTTOM) newPage(false);
+        ctx.fillStyle = SOFT; pdfRoundRect(ctx, M, y, CW, boxH, 20); ctx.fill();
+        ctx.strokeStyle = LINE; ctx.lineWidth = 2; pdfRoundRect(ctx, M, y, CW, boxH, 20); ctx.stroke();
+        y += 28;
+        drawWrapped(label, "700 28px " + FONT, BRAND, 38, M + 28, innerW);
+        drawLines(vLines, "800 46px " + FONT, INK, 56, M + 28);
+        if (nLines.length){ y += 6; drawLines(nLines, "400 28px " + FONT, MUT, 38, M + 28); }
+        y += 28 + 18;
+      }
+      var statsNote = document.querySelector(".stats-note");
+      if (statsNote){
+        ensure(statsNote.textContent, "400 28px " + FONT, 40, CW, 10);
+        drawWrapped(statsNote.textContent, "400 28px " + FONT, MUT, 40, M, CW);
+        y += 14;
+      }
+
+      /* 新增放盤列表（目前搜尋／篩選／排序結果） */
+      ensure("每日新增放盤", "800 40px " + FONT, 52, CW, 30);
+      y += 12;
+      drawWrapped("每日新增放盤 " + document.getElementById("result-count").textContent,
+                  "800 40px " + FONT, INK, 52, M, CW);
+      y += 10;
+
+      var items = (typeof CURRENT !== "undefined" && CURRENT.items) ? CURRENT.items.slice() : [];
+      var sortKey = (typeof CURRENT !== "undefined") ? CURRENT.sortKey : "date-desc";
+      if (typeof SORTS !== "undefined" && SORTS[sortKey]) items.sort(SORTS[sortKey]);
+
+      if (!items.length){
+        var emptyBig = document.querySelector("#list .empty .big");
+        var emptySmall = document.querySelector("#list .empty .small");
+        var emptyNext = document.querySelector("#list .empty .next");
+        var emptyText = emptyBig ? emptyBig.textContent : "最近 7 天暫無新增放盤";
+        ensure(emptyText, "800 34px " + FONT, 46, CW, 120);
+        drawWrapped(emptyText, "800 34px " + FONT, INK, 46, M, CW);
+        if (emptySmall){
+          y += 8;
+          ensure(emptySmall.textContent, "400 29px " + FONT, 42, CW, 10);
+          drawWrapped(emptySmall.textContent, "400 29px " + FONT, MUT, 42, M, CW);
+        }
+        if (emptyNext){
+          y += 10;
+          ensure(emptyNext.textContent, "700 29px " + FONT, 42, CW, 10);
+          drawWrapped(emptyNext.textContent, "700 29px " + FONT, BRAND, 42, M, CW);
+        }
+        y += 18;
+      } else {
+        var lastDate = null;
+        for (var li = 0; li < items.length; li++){
+          var it = items[li];
+          if (sortKey === "date-desc" && it.added !== lastDate){
+            lastDate = it.added;
+            var sameDay = items.filter(function(x){ return x.added === it.added; }).length;
+            var head = fmtDate(it.added) + "（" + WEEKDAYS[parseDate(it.added).getDay()]
+              + "）· 新增 " + sameDay + " 個";
+            ensure(head, "800 34px " + FONT, 46, CW, 160);
+            y += 8;
+            drawWrapped(head, "800 34px " + FONT, BRAND, 46, M, CW);
+            y += 8;
+          }
+          var unitParts = [it.block, it.floor, it.unit].filter(Boolean).join(" · ");
+          var meta = [it.district, it.rooms].filter(Boolean).join(" · ");
+          var sections = [
+            { t: (li + 1) + ". " + it.estate + (unitParts ? " " + unitParts : ""),
+              f: "800 37px " + FONT, c: INK, lh: 46 },
+            { t: "售價 " + fmtNum(it.price) + " 萬 · 實用面積 " + fmtNum(it.area)
+                 + " 呎 · 實用呎價 $" + fmtNum(it.psf),
+              f: "800 36px " + FONT, c: BRAND, lh: 48 }
+          ];
+          if (meta) sections.push({ t: meta, f: "400 30px " + FONT, c: INK, lh: 40 });
+          sections.push({ t: "新增日期：" + fmtDate(it.added), f: "400 28px " + FONT, c: MUT, lh: 38 });
+          if (it.url) sections.push({ t: "中原原頁：" + it.url, f: "400 24px " + FONT, c: MUT, lh: 32 });
+          var cInnerW = CW - 56, blockH = 56;
+          for (var s2 = 0; s2 < sections.length; s2++){
+            sections[s2].lines = linesOf(sections[s2].t, sections[s2].f, cInnerW);
+            blockH += sections[s2].lines.length * sections[s2].lh + 6;
+          }
+          if (y + blockH > BOTTOM) newPage(false);
+          ctx.fillStyle = "#ffffff"; pdfRoundRect(ctx, M, y, CW, blockH, 20); ctx.fill();
+          ctx.strokeStyle = LINE; ctx.lineWidth = 2; pdfRoundRect(ctx, M, y, CW, blockH, 20); ctx.stroke();
+          y += 28;
+          for (var s3 = 0; s3 < sections.length; s3++){
+            drawLines(sections[s3].lines, sections[s3].f, sections[s3].c, sections[s3].lh, M + 28);
+            y += 6;
+          }
+          y += 28 + 20;
+        }
+      }
+
+      /* 範圍與判定方法 */
+      ensure("範圍與判定方法", "800 40px " + FONT, 52, CW, 80);
+      y += 14;
+      drawWrapped("範圍與判定方法", "800 40px " + FONT, INK, 52, M, CW);
+      y += 10;
+      var terms = document.querySelectorAll(".panel dt");
+      var defs = document.querySelectorAll(".panel dd");
+      for (var di = 0; di < terms.length; di++){
+        ensure(terms[di].textContent, "800 32px " + FONT, 44, CW, 60);
+        drawWrapped(terms[di].textContent, "800 32px " + FONT, BRAND, 44, M, CW);
+        if (defs[di]){
+          var dText = defs[di].textContent.replace(/\s+/g, " ").trim();
+          var dLines = linesOf(dText, "400 29px " + FONT, CW);
+          /* 長段落逐行畫，跨頁都唔截斷 */
+          for (var dl = 0; dl < dLines.length; dl++){
+            if (y + 42 > BOTTOM) newPage(false);
+            ctx.font = "400 29px " + FONT; ctx.fillStyle = MUT;
+            ctx.fillText(dLines[dl], M, y); y += 42;
+          }
+        }
+        y += 16;
+      }
+      var footer = document.querySelector("footer");
+      if (footer){
+        var fText = footer.textContent.replace(/\s+/g, " ").trim();
+        ensure(fText, "400 26px " + FONT, 38, CW, 10);
+        y += 6;
+        drawWrapped(fText, "400 26px " + FONT, MUT, 38, M, CW);
+      }
+
+      for (var fp = 0; fp < pages.length; fp++){
+        var fctx = pages[fp].getContext("2d");
+        fctx.font = "400 24px " + FONT; fctx.fillStyle = MUT;
+        fctx.textAlign = "center"; fctx.textBaseline = "top";
+        fctx.fillText("第 " + (fp + 1) + " / " + pages.length + " 頁", PW / 2, PH - 64);
+      }
+      return pages.map(function(c){ return c.toDataURL("image/jpeg", 0.85); });
+    }
+
+    function exportPdf(){
+      updateMeta();
+      buttons.forEach(function(b){ b.disabled = true; });
+      statusEl.textContent = "正在產生 PDF，請稍等…";
+      statusEl.classList.add("show");
+      /* 同步產生，保留今次按壓嘅使用者啟動，令 PDF 可以一按即自動開啟／下載 */
+      try {
+        var dataUrls = generatePdfPages();
+        var blob = buildPdfBlob(dataUrls);
+        if (lastPdfUrl && window.URL && URL.revokeObjectURL) URL.revokeObjectURL(lastPdfUrl);
+        lastPdfUrl = URL.createObjectURL(blob);
+        var dl = document.getElementById("downloadPdf");
+        dl.href = lastPdfUrl;
+        dl.setAttribute("download", fileName());
+        document.getElementById("exportPanelTitle").textContent =
+          "PDF 已產生（共 " + dataUrls.length + " 頁）";
+        document.getElementById("exportPreview").innerHTML = dataUrls.map(function(u, i){
+          return '<img src="' + u + '" alt="PDF 第 ' + (i + 1) + ' 頁預覽">';
+        }).join("");
+        panel.hidden = false;
+        statusEl.textContent = "PDF 已產生（共 " + dataUrls.length
+          + " 頁），正在開啟／下載；如果未有彈出，撳下面「開啟／下載 PDF」一按即入。";
+        /* 一按即入：唔使再撳第二次，自動觸發開啟／下載 */
+        dl.click();
+        if (panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        statusEl.textContent = "導出失敗，請再按「導出 PDF」重試。";
+      }
+      buttons.forEach(function(b){ b.disabled = false; });
+    }
+    buttons.forEach(function(b){ b.addEventListener("click", exportPdf); });
+    document.getElementById("downloadPdf").addEventListener("click", function(){
+      statusEl.textContent = "正在開啟 PDF；如果冇彈出新頁，可以直接睇下面嘅預覽圖。";
+      statusEl.classList.add("show");
+    });
+  })();
+</script>
+</body>
+</html>

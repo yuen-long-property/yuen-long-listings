@@ -1,0 +1,1 @@
+{"name": "中原元朗放盤公開版", "short_name": "中原放盤", "lang": "zh-HK", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#ffffff", "theme_color": "#c8102e", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}

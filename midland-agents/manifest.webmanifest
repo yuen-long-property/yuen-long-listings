@@ -1,0 +1,1 @@
+{"name": "美聯元朗代理每日新增網盤", "short_name": "美聯代理網盤", "lang": "zh-HK", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#ffffff", "theme_color": "#d99a00", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>中原元朗放盤公開版</title>
+<meta property="og:title" content="中原元朗放盤公開版" />
+<meta name="description" content="中原地產元朗私人屋苑買賣放盤，按戶型分類列出售價最低首30項。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf3f4; --surface:#ffffff; --surface2:#fdecef; --ink:#2b1418; --muted:#7a565e;
+    --line:#f0d3d8; --accent:#c8102e; --accent-dark:#9c0b24; --accent-ink:#ffffff; --accent-soft:#fdecef;
+    --price:#b30d28; --tag-bg:#fdecef; --tag-ink:#9c0b24; --chip:#fdf0f2;
+    --header-bg:linear-gradient(135deg,#a50d27 0%,#c8102e 55%,#e02644 100%);
+    --shadow:0 1px 2px rgba(140,10,35,.07),0 4px 14px rgba(140,10,35,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c0f12; --surface:#2a161b; --surface2:#3a1d24; --ink:#f7e9eb; --muted:#cda9b0;
+      --line:#4d252e; --accent:#e8364f; --accent-dark:#ff8a9a; --accent-soft:#3d1a22; --price:#ff8a9a;
+      --tag-bg:#3d1a22; --tag-ink:#ffb3be; --chip:#361c23;
+      --header-bg:linear-gradient(135deg,#6d0819 0%,#9c0b24 55%,#c8102e 100%);
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang HK","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input{font:inherit;color:inherit}
+  button,select,input{min-height:2.75rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+
+  header{
+    margin-top:18px;padding:26px 22px 22px;border-radius:20px;color:#fff;
+    background:var(--header-bg);box-shadow:0 10px 26px rgba(156,11,36,.28);
+  }
+  .dateline{display:flex;gap:8px;align-items:flex-start;color:rgba(255,255,255,.88);font-size:.9rem;flex:1 1 260px;min-width:0}
+  .dateline .dot{width:8px;height:8px;border-radius:50%;background:#fff;flex:none;margin-top:7px}
+  .dateline span:last-child{min-width:0}
+  h1{font-size:clamp(1.55rem,4.5vw,2.3rem);line-height:1.25;margin:10px 0 8px;font-weight:900;letter-spacing:.01em;color:#fff}
+  .lede{margin:0;color:rgba(255,255,255,.9);max-width:46em}
+  .lede strong{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:3px}
+
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 4px}
+  .sum-card{
+    text-align:left;background:var(--surface);border:2px solid transparent;border-radius:14px;
+    padding:12px 14px;cursor:pointer;box-shadow:var(--shadow);min-height:44px;width:100%;color:var(--ink);
+  }
+  .sum-card:hover{border-color:#ffb3be}
+  .sum-card[aria-pressed="true"]{border-color:#fff;background:var(--accent-soft);outline:2px solid rgba(255,255,255,.65);outline-offset:2px}
+  .sum-card .cat{font-weight:900;font-size:.95rem;color:var(--accent-dark)}
+  .sum-card .low{font-size:1.3rem;font-weight:900;color:var(--price);line-height:1.3}
+  .sum-card .low small{display:block;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .sum-card .meta{color:var(--muted);font-size:.82rem}
+
+  .controls{
+    position:sticky;top:0;z-index:20;background:var(--bg);
+    padding:14px 0 12px;margin-top:10px;border-bottom:1px solid var(--line);
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tab{
+    border:1.5px solid var(--accent);background:var(--surface);border-radius:999px;color:var(--accent-dark);
+    padding:8px 16px;cursor:pointer;font-weight:700;min-height:44px;
+  }
+  .tab:hover{background:var(--accent-soft)}
+  .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+  .search{flex:1 1 200px;position:relative}
+  .search input{
+    width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;
+    padding:10px 40px 10px 14px;min-height:44px;
+  }
+  .search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .clear-btn{
+    position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    border:0;background:transparent;cursor:pointer;width:36px;height:36px;min-height:36px;
+    border-radius:50%;color:var(--muted);font-size:1.05rem;display:none;
+  }
+  .sortbox{display:flex;align-items:center;gap:8px}
+  .sortbox label{color:var(--muted);font-size:.9rem;white-space:nowrap}
+  .sortbox select{
+    border:1px solid var(--line);background:var(--surface);border-radius:12px;
+    padding:10px 12px;min-height:44px;cursor:pointer;max-width:100%;
+  }
+  .count{color:var(--muted);font-size:.9rem;margin-left:auto;white-space:nowrap}
+  .count strong{color:var(--price);font-size:1.05rem}
+
+  section.cat{margin-top:30px}
+  .cat-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px;
+    background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;
+  }
+  .cat-head h2{font-size:1.35rem;margin:0;font-weight:900;color:var(--accent-dark)}
+  .cat-head h2 .bar{color:var(--accent);margin-right:8px}
+  .cat-head .sub{color:var(--muted);font-size:.9rem}
+  .cat-link-wrap{margin-left:auto;max-width:100%}
+  .cat-link{
+    color:var(--accent-ink);font-weight:900;text-decoration:none;background:var(--accent);
+    display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;
+    border:1.5px solid var(--accent);border-radius:999px;-webkit-tap-highlight-color:transparent;
+    cursor:pointer;touch-action:manipulation;font-size:1rem;
+    box-shadow:0 4px 14px rgba(156,11,36,.25);
+  }
+  .cat-link:hover{filter:brightness(.94)}
+  .cat-link:active{transform:scale(.98);filter:brightness(.9)}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:14px;box-shadow:var(--shadow);display:flex;gap:12px;min-width:0;
+  }
+  .rank{
+    flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.92rem;
+    color:var(--accent-dark);margin-top:2px;
+  }
+  .card.top .rank{background:var(--accent);color:var(--accent-ink)}
+  .card-body{flex:1;min-width:0}
+  .card-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .name{font-weight:700;font-size:1.02rem;line-height:1.4;overflow-wrap:anywhere}
+  .price{flex:none;text-align:right;color:var(--price);font-weight:900;font-size:1.25rem;line-height:1.25;white-space:nowrap}
+  .price small{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .meta span{background:var(--chip);border-radius:8px;padding:3px 9px;font-size:.85rem;white-space:nowrap}
+  .meta span b{font-weight:700}
+  .note{
+    display:inline-block;margin-top:9px;background:var(--tag-bg);color:var(--tag-ink);
+    border-radius:8px;padding:3px 9px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;
+  }
+  .empty{
+    background:var(--surface);border:1px dashed var(--line);border-radius:14px;
+    padding:36px 20px;text-align:center;color:var(--muted);margin-top:30px;
+  }
+  .empty button{
+    margin-top:14px;border:1px solid var(--line);background:var(--surface2);border-radius:999px;
+    padding:8px 18px;cursor:pointer;font-weight:700;min-height:44px;
+  }
+
+  .notes{
+    margin-top:40px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:20px;box-shadow:var(--shadow);
+  }
+  .notes h2{margin:0 0 12px;font-size:1.1rem;font-weight:900;color:var(--accent-dark)}
+  .notes ul{margin:0;padding-left:1.25em;color:var(--muted);font-size:.93rem}
+  .notes li{margin:7px 0}
+  .notes li strong{color:var(--ink)}
+  footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
+
+  .header-top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+  .export-btn{
+    display:inline-flex;align-items:center;gap:8px;border-radius:999px;cursor:pointer;
+    padding:10px 20px;min-height:44px;font-weight:900;font-size:.98rem;white-space:nowrap;
+  }
+  .export-btn svg{flex:none}
+  .export-btn-header{background:#fff;color:#9c0b24;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  .export-btn-header:hover{background:#fdecef}
+  .export-btn-tools{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent)}
+  .export-btn-tools:hover{filter:brightness(.92)}
+  .export-btn[disabled]{opacity:.6;cursor:wait}
+  .print-meta{display:none}
+  .export-status{
+    color:var(--ink);background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;
+    font-weight:700;margin:14px 0 0;padding:10px 12px;
+  }
+  .export-status:empty{display:none}
+  .export-panel{
+    background:var(--surface);border:2px solid var(--accent);border-radius:16px;
+    padding:16px;margin:14px 0 4px;box-shadow:var(--shadow);
+  }
+  .export-panel[hidden]{display:none}
+  .export-panel h2{font-size:1.15rem;margin:0 0 6px;font-weight:900;color:var(--accent-dark)}
+  .export-panel p{color:var(--muted);font-size:.92rem;line-height:1.6;margin:0 0 12px}
+  a.download-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;
+    background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:1.05rem;font-weight:900;
+    padding:12px 20px;-webkit-tap-highlight-color:transparent;
+  }
+  a.download-btn:active{transform:scale(.98);filter:brightness(.92)}
+  .export-preview{margin-top:14px;display:grid;gap:12px}
+  .export-preview img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+  @media print{
+    @page{size:A4;margin:12mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    header{margin:0;box-shadow:none}
+    .controls,.export-btn,.cat-link,.export-panel,.export-status{display:none!important}
+    .print-meta{display:block;margin-top:12px;color:rgba(255,255,255,.95);font-size:.9rem;font-weight:700}
+    .summary{grid-template-columns:repeat(5,1fr)}
+    .sum-card{box-shadow:none;cursor:default}
+    section.cat{margin-top:22px}
+    .cat-head{break-after:avoid}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .card{break-inside:avoid;box-shadow:none}
+    .notes{box-shadow:none}
+    .notes li{break-inside:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+
+  @media (max-width:480px){
+    .wrap{padding:0 12px 40px}
+    header{margin-top:12px;padding:20px 16px 18px;border-radius:16px}
+    .count{margin-left:0}
+    .cat-link-wrap{margin-left:0;width:100%}
+    .cat-link{width:100%}
+    .price{font-size:1.15rem}
+  }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8102e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="中原元朗放盤公開版">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('install-app');if(b)b.style.display='block';});
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=document.createElement('button');b.id='install-app';b.textContent='安裝到桌面';b.style.cssText='display:none;position:fixed;right:16px;bottom:16px;z-index:9999;background:#c8102e;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+ b.onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;b.style.display='none';}};
+ document.body.appendChild(b);
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+ if(!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)){b.textContent='加入主畫面：分享 → 加入主畫面';b.style.display='block';b.onclick=()=>alert('請按 Safari 下方「分享」按鈕，再選「加入主畫面」，名稱會顯示為「中原元朗放盤公開版」。');}
+});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="header-top">
+      <div class="dateline"><span class="dot" aria-hidden="true"></span><span>2026年12月16日 · 收集時間 15:03–15:14 HKT · 資料來源：中原地產 · 一按即入修正版</span></div>
+      <button type="button" class="export-btn export-btn-header" data-export aria-label="導出目前顯示內容為 PDF">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        導出PDF
+      </button>
+    </div>
+    <h1>中原元朗放盤公開版</h1>
+    <p class="lede">買賣放售，按戶型分類，每類按<strong>售價由低至高</strong>列出首 30 項，共 <strong>150 項</strong>。範圍為中原地產「全元朗」12 分區，只限私人屋苑。可搜尋屋苑名稱，例如「尚悅」。</p>
+    <p class="print-meta" id="printMeta"></p>
+    <div class="summary" id="summary" aria-label="各戶型最低售價"></div>
+  </header>
+  <p class="export-status" id="exportStatus" role="status" aria-live="polite"></p>
+  <section class="export-panel" id="exportPanel" hidden aria-label="PDF 導出結果">
+    <h2 id="exportPanelTitle">PDF 已產生</h2>
+    <p>PDF 會自動下載。如未自動下載，按下面紅色按鈕，一按即開啟／下載 PDF。</p>
+    <a class="download-btn" id="downloadPdf" href="#" target="_blank" rel="noopener" download>⬇ 一按開啟／下載 PDF</a>
+    <div class="export-preview" id="exportPreview"></div>
+  </section>
+
+  <div class="controls">
+    <div class="tabs" id="tabs" role="group" aria-label="戶型篩選"></div>
+    <div class="tools">
+      <div class="search">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">搜尋屋苑</label>
+        <input id="q" type="search" placeholder="搜尋屋苑／座層室：例如溱柏" autocomplete="off">
+        <button class="clear-btn" id="clearQ" type="button" aria-label="清除搜尋">✕</button>
+      </div>
+      <div class="sortbox">
+        <label for="sort">排序</label>
+        <select id="sort">
+          <option value="price-asc" selected>售價：低至高</option>
+          <option value="price-desc">售價：高至低</option>
+          <option value="ppsf-asc">呎價：低至高</option>
+          <option value="ppsf-desc">呎價：高至低</option>
+          <option value="area-asc">面積：小至大</option>
+          <option value="area-desc">面積：大至小</option>
+        </select>
+      </div>
+      <button type="button" class="export-btn export-btn-tools" data-export aria-label="導出目前顯示內容為 PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        導出PDF
+      </button>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <main id="results"></main>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">範圍與註明</h2>
+    <ul>
+      <li><strong>日期與收集時間：</strong>2026-12-16，15:03–15:14 HKT，資料來自中原地產網站列表。</li>
+      <li><strong>地區範圍：</strong>中原地產元朗（全元朗 12 分區：屏山、元朗南新發展、流浮山、橫洲、朗屏、元朗站、元朗市中心、十八鄉、元朗東南、八鄉南、八鄉北、錦田）；不包天水圍及錦繡／加州／葡萄園，因網站將其列作獨立地區。</li>
+      <li><strong>物業類別：</strong>買賣放售；私人屋苑（網站「私人住宅」篩選後，逐項剔除單幢洋樓／大廈／村屋／新盤廣告）。網站戶型只有 5 類（開放式、1房、2房、3房、4房或以上），沒有 5 房獨立類別。</li>
+      <li><strong>網站顯示總數</strong>（未剔除單幢前）：開放式 121、1房 375、2房 1,864、3房 1,044、4房或以上 196。本頁每類只列售價最低的首 30 項。</li>
+      <li><strong>限制：</strong>中原列表不顯示放盤編號、浴室數目及逐項詳情／相片連結，故本頁只有每類的中原列表連結；座向「—」代表列表未顯示；同價截斷按網站次序；可能重複的放盤已在備註標註。售價單位為 HK$ 萬，呎價為網站顯示的實用呎價（HK$/呎）。</li>
+      <li>放盤資料以中原地產網站即時顯示為準，售價及供應隨時變動。</li>
+    </ul>
+  </section>
+
+  <footer>中原元朗放盤公開版 · 2026-12-16 快照</footer>
+</div>
+
+<script>
+var CATEGORIES = [{"類別":"開放式","網站顯示總數未剔除單幢前":121,"中原列表連結":"https://hk.centanet.com/findproperty/list/buy?q=hw3flbcdzyhau","放盤":[{"類別":"開放式","排名":1,"屋苑座層室":"尚悅．方 低層G室","實用呎":210,"售價萬":270,"呎價":12857,"座向":"—","備註":""},{"類別":"開放式","排名":2,"屋苑座層室":"十八鄉路","實用呎":211,"售價萬":275,"呎價":13033,"座向":"西北","備註":"地址顯示"},{"類別":"開放式","排名":3,"屋苑座層室":"尚悅．方","實用呎":192,"售價萬":275,"呎價":14322,"座向":"西北","備註":""},{"類別":"開放式","排名":4,"屋苑座層室":"蝶翠峰5期尚悅‧嶺1座 低層K室","實用呎":195,"售價萬":280,"呎價":14358,"座向":"—","備註":""},{"類別":"開放式","排名":5,"屋苑座層室":"溱柏","實用呎":272,"售價萬":280,"呎價":10294,"座向":"北","備註":""},{"類別":"開放式","排名":6,"屋苑座層室":"瑧頤","實用呎":238,"售價萬":280,"呎價":11764,"座向":"—","備註":""},{"類別":"開放式","排名":7,"屋苑座層室":"溱柏 低層E室","實用呎":313,"售價萬":280,"呎價":8945,"座向":"—","備註":""},{"類別":"開放式","排名":8,"屋苑座層室":"尚悅‧嶺1座 中層K室","實用呎":195,"售價萬":290,"呎價":14871,"座向":"—","備註":""},{"類別":"開放式","排名":9,"屋苑座層室":"十八鄉路99號","實用呎":238,"售價萬":290,"呎價":12184,"座向":"—","備註":"地址顯示"},{"類別":"開放式","排名":10,"屋苑座層室":"峻巒2B期Park Yoho Napoli 27A座","實用呎":251,"售價萬":295,"呎價":11752,"座向":"—","備註":""},{"類別":"開放式","排名":11,"屋苑座層室":"尚悅‧嶺1座","實用呎":195,"售價萬":295,"呎價":15128,"座向":"—","備註":""},{"類別":"開放式","排名":12,"屋苑座層室":"尚悅‧嶺 低層J室","實用呎":195,"售價萬":300,"呎價":15384,"座向":"—","備註":""},{"類別":"開放式","排名":13,"屋苑座層室":"溱柏","實用呎":272,"售價萬":300,"呎價":11029,"座向":"北","備註":""},{"類別":"開放式","排名":14,"屋苑座層室":"溱柏","實用呎":272,"售價萬":300,"呎價":11029,"座向":"北","備註":"可能重複"},{"類別":"開放式","排名":15,"屋苑座層室":"溱柏","實用呎":307,"售價萬":300,"呎價":9771,"座向":"—","備註":""},{"類別":"開放式","排名":16,"屋苑座層室":"十八鄉路","實用呎":230,"售價萬":300,"呎價":13043,"座向":"北","備註":"地址顯示"},{"類別":"開放式","排名":17,"屋苑座層室":"溱柏10座 高層K室","實用呎":302,"售價萬":300,"呎價":9933,"座向":"北","備註":""},{"類別":"開放式","排名":18,"屋苑座層室":"峻巒2A期Park Yoho Genova 15B座 高層E室","實用呎":251,"售價萬":300,"呎價":11952,"座向":"西","備註":""},{"類別":"開放式","排名":19,"屋苑座層室":"峻巒","實用呎":251,"售價萬":300,"呎價":11952,"座向":"—","備註":"可能重複"},{"類別":"開放式","排名":20,"屋苑座層室":"尚悅．方","實用呎":215,"售價萬":302,"呎價":14046,"座向":"東北","備註":""},{"類別":"開放式","排名":21,"屋苑座層室":"峻巒","實用呎":326,"售價萬":304,"呎價":9325,"座向":"—","備註":""},{"類別":"開放式","排名":22,"屋苑座層室":"溱柏","實用呎":301,"售價萬":308,"呎價":10232,"座向":"北","備註":""},{"類別":"開放式","排名":23,"屋苑座層室":"峻巒","實用呎":254,"售價萬":308,"呎價":12125,"座向":"北","備註":""},{"類別":"開放式","排名":24,"屋苑座層室":"峻巒","實用呎":254,"售價萬":310,"呎價":12204,"座向":"—","備註":""},{"類別":"開放式","排名":25,"屋苑座層室":"溱柏","實用呎":313,"售價萬":315,"呎價":10063,"座向":"—","備註":""},{"類別":"開放式","排名":26,"屋苑座層室":"峻巒","實用呎":251,"售價萬":315,"呎價":12549,"座向":"—","備註":""},{"類別":"開放式","排名":27,"屋苑座層室":"峻巒","實用呎":254,"售價萬":320,"呎價":12598,"座向":"—","備註":"320萬同價組"},{"類別":"開放式","排名":28,"屋苑座層室":"溱柏10座","實用呎":272,"售價萬":320,"呎價":11764,"座向":"—","備註":""},{"類別":"開放式","排名":29,"屋苑座層室":"峻巒 中層E室","實用呎":254,"售價萬":320,"呎價":12598,"座向":"—","備註":""},{"類別":"開放式","排名":30,"屋苑座層室":"溱柏","實用呎":272,"售價萬":320,"呎價":11764,"座向":"—","備註":"可能重複；320萬尚有其他同價盤"}]},{"類別":"1房","網站顯示總數未剔除單幢前":375,"中原列表連結":"https://hk.centanet.com/findproperty/list/buy?q=35t3lbcdz201a","放盤":[{"類別":"1房","排名":1,"屋苑座層室":"尚柏","實用呎":284,"售價萬":275,"呎價":9683,"座向":"—","備註":""},{"類別":"1房","排名":2,"屋苑座層室":"壽富街33號 中層","實用呎":286,"售價萬":278,"呎價":9720,"座向":"西南","備註":"地址顯示"},{"類別":"1房","排名":3,"屋苑座層室":"尚悅‧嶺1座","實用呎":282,"售價萬":280,"呎價":9929,"座向":"—","備註":""},{"類別":"1房","排名":4,"屋苑座層室":"瑧頤","實用呎":325,"售價萬":288,"呎價":8861,"座向":"—","備註":""},{"類別":"1房","排名":5,"屋苑座層室":"瑧頤","實用呎":325,"售價萬":298,"呎價":9169,"座向":"—","備註":""},{"類別":"1房","排名":6,"屋苑座層室":"十八鄉路99號","實用呎":291,"售價萬":300,"呎價":10309,"座向":"—","備註":"地址顯示"},{"類別":"1房","排名":7,"屋苑座層室":"尚悅‧嶺","實用呎":282,"售價萬":300,"呎價":10638,"座向":"—","備註":"1套房"},{"類別":"1房","排名":8,"屋苑座層室":"蝶翠峰","實用呎":254,"售價萬":300,"呎價":11811,"座向":"—","備註":"1套房"},{"類別":"1房","排名":9,"屋苑座層室":"尚悅．方 高層F室","實用呎":310,"售價萬":300,"呎價":9677,"座向":"—","備註":""},{"類別":"1房","排名":10,"屋苑座層室":"鳳群街11-15號","實用呎":253,"售價萬":303,"呎價":11976,"座向":"—","備註":"地址顯示"},{"類別":"1房","排名":11,"屋苑座層室":"金輝徑1-31號","實用呎":305,"售價萬":308,"呎價":10098,"座向":"—","備註":"地址顯示"},{"類別":"1房","排名":12,"屋苑座層室":"尚柏","實用呎":312,"售價萬":318,"呎價":10192,"座向":"—","備註":""},{"類別":"1房","排名":13,"屋苑座層室":"十八鄉路99號","實用呎":329,"售價萬":318,"呎價":9665,"座向":"—","備註":"地址顯示"},{"類別":"1房","排名":14,"屋苑座層室":"尚悅．方","實用呎":252,"售價萬":320,"呎價":12698,"座向":"—","備註":"1套房"},{"類別":"1房","排名":15,"屋苑座層室":"尚柏 高層D室","實用呎":284,"售價萬":330,"呎價":11619,"座向":"—","備註":""},{"類別":"1房","排名":16,"屋苑座層室":"尚柏","實用呎":312,"售價萬":330,"呎價":10576,"座向":"—","備註":""},{"類別":"1房","排名":17,"屋苑座層室":"尚悅．方","實用呎":310,"售價萬":330,"呎價":10645,"座向":"—","備註":"1套房"},{"類別":"1房","排名":18,"屋苑座層室":"尚悅‧嶺1座 D室","實用呎":254,"售價萬":332,"呎價":13070,"座向":"—","備註":""},{"類別":"1房","排名":19,"屋苑座層室":"尚柏","實用呎":312,"售價萬":335,"呎價":10737,"座向":"—","備註":""},{"類別":"1房","排名":20,"屋苑座層室":"十八鄉路","實用呎":307,"售價萬":340,"呎價":11074,"座向":"—","備註":"地址顯示，1套房"},{"類別":"1房","排名":21,"屋苑座層室":"尚悅‧嶺2座","實用呎":254,"售價萬":340,"呎價":13385,"座向":"—","備註":""},{"類別":"1房","排名":22,"屋苑座層室":"十八鄉路","實用呎":310,"售價萬":340,"呎價":10967,"座向":"—","備註":"地址顯示，1套房"},{"類別":"1房","排名":23,"屋苑座層室":"尚柏","實用呎":302,"售價萬":340,"呎價":11258,"座向":"—","備註":""},{"類別":"1房","排名":24,"屋苑座層室":"尚悅．方 低層C室","實用呎":307,"售價萬":345,"呎價":11237,"座向":"—","備註":"1套房"},{"類別":"1房","排名":25,"屋苑座層室":"朗天峰","實用呎":287,"售價萬":348,"呎價":12125,"座向":"—","備註":""},{"類別":"1房","排名":26,"屋苑座層室":"蝶翠峰","實用呎":267,"售價萬":348,"呎價":13033,"座向":"—","備註":""},{"類別":"1房","排名":27,"屋苑座層室":"尚悅‧嶺1座 高層F室","實用呎":270,"售價萬":350,"呎價":12962,"座向":"—","備註":"350萬同價組"},{"類別":"1房","排名":28,"屋苑座層室":"尚柏 中層","實用呎":285,"售價萬":350,"呎價":12280,"座向":"—","備註":""},{"類別":"1房","排名":29,"屋苑座層室":"柏巒2期柏逸","實用呎":348,"售價萬":350,"呎價":10057,"座向":"—","備註":"1套房"},{"類別":"1房","排名":30,"屋苑座層室":"蝶翠峰","實用呎":270,"售價萬":350,"呎價":12962,"座向":"—","備註":"350萬尚有其他同價盤"}]},{"類別":"2房","網站顯示總數未剔除單幢前":1864,"中原列表連結":"https://hk.centanet.com/findproperty/list/buy?q=h0f8lbcdzyr5n","放盤":[{"類別":"2房","排名":1,"屋苑座層室":"尚悅1座 低層","實用呎":355,"售價萬":300,"呎價":8450,"座向":"西南","備註":""},{"類別":"2房","排名":2,"屋苑座層室":"怡豐花園B座","實用呎":329,"售價萬":300,"呎價":9118,"座向":"東北","備註":""},{"類別":"2房","排名":3,"屋苑座層室":"富來花園B座 低層","實用呎":283,"售價萬":320,"呎價":11307,"座向":"東北","備註":""},{"類別":"2房","排名":4,"屋苑座層室":"紫珊園D座","實用呎":478,"售價萬":324,"呎價":6778,"座向":"東南","備註":""},{"類別":"2房","排名":5,"屋苑座層室":"深灣畔","實用呎":365,"售價萬":325,"呎價":8904,"座向":"東南","備註":""},{"類別":"2房","排名":6,"屋苑座層室":"教育路37號","實用呎":334,"售價萬":328,"呎價":9820,"座向":"西南","備註":"地址顯示"},{"類別":"2房","排名":7,"屋苑座層室":"朗庭園3座","實用呎":442,"售價萬":330,"呎價":7466,"座向":"南","備註":""},{"類別":"2房","排名":8,"屋苑座層室":"深灣畔","實用呎":395,"售價萬":338,"呎價":8556,"座向":"東北","備註":""},{"類別":"2房","排名":9,"屋苑座層室":"御景園5座 低層","實用呎":468,"售價萬":340,"呎價":7264,"座向":"西北","備註":""},{"類別":"2房","排名":10,"屋苑座層室":"蝶翠峰1期2座 高層D室","實用呎":419,"售價萬":340,"呎價":8114,"座向":"西北","備註":""},{"類別":"2房","排名":11,"屋苑座層室":"怡豐花園A座 低層","實用呎":329,"售價萬":350,"呎價":10638,"座向":"東北","備註":""},{"類別":"2房","排名":12,"屋苑座層室":"富達廣場 低層","實用呎":341,"售價萬":355,"呎價":10410,"座向":"東北","備註":""},{"類別":"2房","排名":13,"屋苑座層室":"朗庭園1座 低層A室","實用呎":407,"售價萬":358,"呎價":8796,"座向":"西北","備註":""},{"類別":"2房","排名":14,"屋苑座層室":"尚悅 高層","實用呎":414,"售價萬":360,"呎價":8695,"座向":"—","備註":""},{"類別":"2房","排名":15,"屋苑座層室":"富達廣場","實用呎":341,"售價萬":368,"呎價":10791,"座向":"西北","備註":""},{"類別":"2房","排名":16,"屋苑座層室":"原築","實用呎":480,"售價萬":368,"呎價":7666,"座向":"西南","備註":""},{"類別":"2房","排名":17,"屋苑座層室":"尚悅6座","實用呎":357,"售價萬":368,"呎價":10308,"座向":"西南","備註":""},{"類別":"2房","排名":18,"屋苑座層室":"紫珊園","實用呎":478,"售價萬":369,"呎價":7719,"座向":"西","備註":""},{"類別":"2房","排名":19,"屋苑座層室":"怡豐花園","實用呎":329,"售價萬":379,"呎價":11519,"座向":"西北","備註":""},{"類別":"2房","排名":20,"屋苑座層室":"怡豐花園","實用呎":329,"售價萬":380,"呎價":11550,"座向":"東北","備註":""},{"類別":"2房","排名":21,"屋苑座層室":"尚悅","實用呎":355,"售價萬":380,"呎價":10704,"座向":"—","備註":""},{"類別":"2房","排名":22,"屋苑座層室":"尚悅13座 低層E室","實用呎":355,"售價萬":380,"呎價":10704,"座向":"南","備註":""},{"類別":"2房","排名":23,"屋苑座層室":"尚悅10座 中層E室","實用呎":357,"售價萬":380,"呎價":10644,"座向":"西","備註":""},{"類別":"2房","排名":24,"屋苑座層室":"尚悅9座","實用呎":443,"售價萬":380,"呎價":8577,"座向":"西南","備註":""},{"類別":"2房","排名":25,"屋苑座層室":"尚悅","實用呎":442,"售價萬":386,"呎價":8733,"座向":"西南","備註":""},{"類別":"2房","排名":26,"屋苑座層室":"原築","實用呎":481,"售價萬":388,"呎價":8066,"座向":"西南","備註":""},{"類別":"2房","排名":27,"屋苑座層室":"朗庭園","實用呎":432,"售價萬":388,"呎價":8981,"座向":"西北","備註":""},{"類別":"2房","排名":28,"屋苑座層室":"尚悅","實用呎":443,"售價萬":388,"呎價":8758,"座向":"西南","備註":""},{"類別":"2房","排名":29,"屋苑座層室":"紫珊園1座","實用呎":478,"售價萬":388,"呎價":8117,"座向":"東南","備註":""},{"類別":"2房","排名":30,"屋苑座層室":"尚悅","實用呎":443,"售價萬":388,"呎價":8758,"座向":"西南","備註":"可能重複；與第28項同名同價"}]},{"類別":"3房","網站顯示總數未剔除單幢前":1044,"中原列表連結":"https://hk.centanet.com/findproperty/list/buy?q=8sodlbcdz2azq","放盤":[{"類別":"3房","排名":1,"屋苑座層室":"時景花園 高層A室","實用呎":566,"售價萬":384,"呎價":6784,"座向":"南","備註":""},{"類別":"3房","排名":2,"屋苑座層室":"維園山莊 洋房","實用呎":700,"售價萬":400,"呎價":5714,"座向":"—","備註":"1套房"},{"類別":"3房","排名":3,"屋苑座層室":"寶珊園3座","實用呎":636,"售價萬":418,"呎價":6572,"座向":"南","備註":"1套房"},{"類別":"3房","排名":4,"屋苑座層室":"蝶翠峰1期8座 高層","實用呎":581,"售價萬":418,"呎價":7194,"座向":"東南","備註":""},{"類別":"3房","排名":5,"屋苑座層室":"維園山莊 洋房","實用呎":700,"售價萬":420,"呎價":6000,"座向":"—","備註":""},{"類別":"3房","排名":6,"屋苑座層室":"仁翠苑","實用呎":689,"售價萬":420,"呎價":6095,"座向":"—","備註":"類別待核"},{"類別":"3房","排名":7,"屋苑座層室":"蝶翠峰1期6座 高層H室","實用呎":574,"售價萬":448,"呎價":7804,"座向":"東南","備註":""},{"類別":"3房","排名":8,"屋苑座層室":"御豪山莊2座","實用呎":689,"售價萬":450,"呎價":6531,"座向":"西北","備註":""},{"類別":"3房","排名":9,"屋苑座層室":"翠韻華庭","實用呎":596,"售價萬":464,"呎價":7785,"座向":"東南","備註":"1套房"},{"類別":"3房","排名":10,"屋苑座層室":"樂家居","實用呎":579,"售價萬":468,"呎價":8082,"座向":"—","備註":""},{"類別":"3房","排名":11,"屋苑座層室":"金碧花園A座","實用呎":618,"售價萬":468,"呎價":7572,"座向":"東南","備註":"連車位"},{"類別":"3房","排名":12,"屋苑座層室":"御豪山莊","實用呎":656,"售價萬":480,"呎價":7317,"座向":"西南","備註":"1套房"},{"類別":"3房","排名":13,"屋苑座層室":"金碧花園9座","實用呎":624,"售價萬":480,"呎價":7692,"座向":"—","備註":"連車位"},{"類別":"3房","排名":14,"屋苑座層室":"金碧花園10座","實用呎":623,"售價萬":480,"呎價":7704,"座向":"東北","備註":""},{"類別":"3房","排名":15,"屋苑座層室":"御豪山莊3座","實用呎":656,"售價萬":480,"呎價":7317,"座向":"西北","備註":"1套房"},{"類別":"3房","排名":16,"屋苑座層室":"溱柏","實用呎":598,"售價萬":488,"呎價":8160,"座向":"東南","備註":"1套房"},{"類別":"3房","排名":17,"屋苑座層室":"蝶翠峰1期1座 中層E室","實用呎":582,"售價萬":498,"呎價":8556,"座向":"東北","備註":""},{"類別":"3房","排名":18,"屋苑座層室":"富達廣場A座","實用呎":479,"售價萬":500,"呎價":10438,"座向":"西北","備註":""},{"類別":"3房","排名":19,"屋苑座層室":"御景園3座 低層","實用呎":639,"售價萬":508,"呎價":7950,"座向":"東南","備註":"1套房"},{"類別":"3房","排名":20,"屋苑座層室":"蝶翠峰","實用呎":564,"售價萬":510,"呎價":9042,"座向":"西北","備註":""},{"類別":"3房","排名":21,"屋苑座層室":"瑋珊園1座","實用呎":807,"售價萬":518,"呎價":6418,"座向":"西南","備註":"1套房；連車位"},{"類別":"3房","排名":22,"屋苑座層室":"御豪山莊","實用呎":564,"售價萬":520,"呎價":9219,"座向":"東南","備註":""},{"類別":"3房","排名":23,"屋苑座層室":"蝶翠峰1期1座 中層B室","實用呎":572,"售價萬":520,"呎價":9090,"座向":"西南","備註":""},{"類別":"3房","排名":24,"屋苑座層室":"御豪山莊3座","實用呎":656,"售價萬":530,"呎價":8079,"座向":"西南","備註":"1套房"},{"類別":"3房","排名":25,"屋苑座層室":"御豪山莊6座","實用呎":553,"售價萬":530,"呎價":9584,"座向":"東南","備註":""},{"類別":"3房","排名":26,"屋苑座層室":"御豪山莊","實用呎":656,"售價萬":536,"呎價":8170,"座向":"西北","備註":"1套房"},{"類別":"3房","排名":27,"屋苑座層室":"御豪山莊9座 高層","實用呎":564,"售價萬":538,"呎價":9539,"座向":"東南","備註":""},{"類別":"3房","排名":28,"屋苑座層室":"深灣畔B座","實用呎":737,"售價萬":538,"呎價":7299,"座向":"東北","備註":"1套房"},{"類別":"3房","排名":29,"屋苑座層室":"蝶翠峰3期綠庭園18座","實用呎":617,"售價萬":538,"呎價":8719,"座向":"—","備註":""},{"類別":"3房","排名":30,"屋苑座層室":"御庭居3座 低層A室","實用呎":619,"售價萬":540,"呎價":8723,"座向":"西南","備註":"1套房"}]},{"類別":"4房或以上","網站顯示總數未剔除單幢前":196,"中原列表連結":"https://hk.centanet.com/findproperty/list/buy?q=46lnlbcdzx0pe","放盤":[{"類別":"4房或以上","排名":1,"屋苑座層室":"翠疊軒3座","實用呎":837,"售價萬":640,"呎價":7646,"座向":"北","備註":"1套房"},{"類別":"4房或以上","排名":2,"屋苑座層室":"翠疊軒2座 A室","實用呎":837,"售價萬":650,"呎價":7765,"座向":"東北","備註":""},{"類別":"4房或以上","排名":3,"屋苑座層室":"青山公路元朗段","實用呎":1000,"售價萬":650,"呎價":6500,"座向":"—","備註":"地址顯示，5房1套房"},{"類別":"4房或以上","排名":4,"屋苑座層室":"瑋珊園2座","實用呎":808,"售價萬":680,"呎價":8415,"座向":"東南","備註":"1套房"},{"類別":"4房或以上","排名":5,"屋苑座層室":"蝶翠峰1期2座 中層","實用呎":780,"售價萬":700,"呎價":8974,"座向":"東南","備註":"1套房"},{"類別":"4房或以上","排名":6,"屋苑座層室":"溱柏6座","實用呎":958,"售價萬":750,"呎價":7828,"座向":"南","備註":"1套房"},{"類別":"4房或以上","排名":7,"屋苑座層室":"溱柏","實用呎":952,"售價萬":780,"呎價":8193,"座向":"西南","備註":"1套房"},{"類別":"4房或以上","排名":8,"屋苑座層室":"金碧花園3座","實用呎":1070,"售價萬":780,"呎價":7289,"座向":"—","備註":"2套房"},{"類別":"4房或以上","排名":9,"屋苑座層室":"華翠豪園","實用呎":814,"售價萬":780,"呎價":9582,"座向":"東北","備註":"1套房"},{"類別":"4房或以上","排名":10,"屋苑座層室":"康屏花園 洋房","實用呎":1097,"售價萬":798,"呎價":7274,"座向":"—","備註":""},{"類別":"4房或以上","排名":11,"屋苑座層室":"啟欣軒","實用呎":827,"售價萬":800,"呎價":9673,"座向":"—","備註":"1套房"},{"類別":"4房或以上","排名":12,"屋苑座層室":"溱柏2座 高層D室","實用呎":952,"售價萬":808,"呎價":8487,"座向":"南","備註":"1套房"},{"類別":"4房或以上","排名":13,"屋苑座層室":"溱柏","實用呎":952,"售價萬":830,"呎價":8718,"座向":"南","備註":"1套房"},{"類別":"4房或以上","排名":14,"屋苑座層室":"溱柏","實用呎":987,"售價萬":850,"呎價":8611,"座向":"東南","備註":"1套房"},{"類別":"4房或以上","排名":15,"屋苑座層室":"溱柏","實用呎":952,"售價萬":880,"呎價":9243,"座向":"—","備註":"1套房"},{"類別":"4房或以上","排名":16,"屋苑座層室":"爾巒茵羅洛斯大道5座 高層C室","實用呎":877,"售價萬":880,"呎價":10034,"座向":"—","備註":"1套房"},{"類別":"4房或以上","排名":17,"屋苑座層室":"曉門","實用呎":1301,"售價萬":898,"呎價":6902,"座向":"—","備註":""},{"類別":"4房或以上","排名":18,"屋苑座層室":"曉門","實用呎":1400,"售價萬":900,"呎價":6428,"座向":"—","備註":"1套房；連車位"},{"類別":"4房或以上","排名":19,"屋苑座層室":"溱柏2座 低層A室","實用呎":952,"售價萬":900,"呎價":9453,"座向":"南","備註":"1套房"},{"類別":"4房或以上","排名":20,"屋苑座層室":"溱柏5座 中層D室","實用呎":950,"售價萬":910,"呎價":9578,"座向":"—","備註":"1套房"},{"類別":"4房或以上","排名":21,"屋苑座層室":"新元朗中心5座","實用呎":870,"售價萬":930,"呎價":10689,"座向":"東南","備註":"1套房"},{"類別":"4房或以上","排名":22,"屋苑座層室":"溱柏2座","實用呎":952,"售價萬":950,"呎價":9978,"座向":"—","備註":"1套房"},{"類別":"4房或以上","排名":23,"屋苑座層室":"Yoho Midtown 8座 低層E室","實用呎":948,"售價萬":950,"呎價":10021,"座向":"東南","備註":"1套房"},{"類別":"4房或以上","排名":24,"屋苑座層室":"溱柏","實用呎":951,"售價萬":950,"呎價":9989,"座向":"西南","備註":"1套房"},{"類別":"4房或以上","排名":25,"屋苑座層室":"曉門","實用呎":1301,"售價萬":950,"呎價":7302,"座向":"—","備註":"2套房"},{"類別":"4房或以上","排名":26,"屋苑座層室":"翹翠峰3座 中層C室","實用呎":1108,"售價萬":958,"呎價":8646,"座向":"東南","備註":"2套房"},{"類別":"4房或以上","排名":27,"屋苑座層室":"爾巒A座","實用呎":864,"售價萬":960,"呎價":11111,"座向":"東北","備註":"1套房"},{"類別":"4房或以上","排名":28,"屋苑座層室":"翹翠峰3座 低層C室","實用呎":1108,"售價萬":960,"呎價":8664,"座向":"東南","備註":"2套房"},{"類別":"4房或以上","排名":29,"屋苑座層室":"朗屏8號","實用呎":888,"售價萬":978,"呎價":11013,"座向":"—","備註":"1套房"},{"類別":"4房或以上","排名":30,"屋苑座層室":"朗庭園3座","實用呎":859,"售價萬":980,"呎價":11408,"座向":"西","備註":""}]}];
+var state = { cat: "全部", q: "", sort: "price-asc" };
+var fmt = function(n){ return n.toLocaleString("en-US"); };
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var SORTERS = {
+  "price-asc":  function(a,b){ return a["售價萬"]-b["售價萬"] || a["排名"]-b["排名"]; },
+  "price-desc": function(a,b){ return b["售價萬"]-a["售價萬"] || a["排名"]-b["排名"]; },
+  "ppsf-asc":   function(a,b){ return a["呎價"]-b["呎價"] || a["排名"]-b["排名"]; },
+  "ppsf-desc":  function(a,b){ return b["呎價"]-a["呎價"] || a["排名"]-b["排名"]; },
+  "area-asc":   function(a,b){ return a["實用呎"]-b["實用呎"] || a["排名"]-b["排名"]; },
+  "area-desc":  function(a,b){ return b["實用呎"]-a["實用呎"] || a["排名"]-b["排名"]; }
+};
+
+function renderSummary(){
+  var el = document.getElementById("summary");
+  el.innerHTML = CATEGORIES.map(function(c){
+    var low = Math.min.apply(null, c["放盤"].map(function(x){ return x["售價萬"]; }));
+    var pressed = state.cat === c["類別"] ? "true" : "false";
+    return '<button type="button" class="sum-card" data-cat="'+esc(c["類別"])+'" aria-pressed="'+pressed+'">'
+      + '<div class="cat">'+esc(c["類別"])+'</div>'
+      + '<div class="low"><small>最低售價</small>$'+fmt(low)+'萬</div>'
+      + '<div class="meta">首 30 項 · 網站顯示 '+fmt(c["網站顯示總數未剔除單幢前"])+' 項</div>'
+      + '</button>';
+  }).join("");
+}
+
+function renderTabs(){
+  var names = ["全部"].concat(CATEGORIES.map(function(c){ return c["類別"]; }));
+  document.getElementById("tabs").innerHTML = names.map(function(n){
+    var pressed = state.cat === n ? "true" : "false";
+    var label = n === "全部" ? "全部（150項）" : n;
+    return '<button type="button" class="tab" data-cat="'+esc(n)+'" aria-pressed="'+pressed+'">'+esc(label)+'</button>';
+  }).join("");
+}
+
+function cardHtml(x){
+  var note = x["備註"] ? '<span class="note">備註：'+esc(x["備註"])+'</span>' : "";
+  return '<article class="card'+(x["排名"]<=3 ? " top" : "")+'">'
+    + '<div class="rank" title="排名" aria-label="排名 '+x["排名"]+'">'+x["排名"]+'</div>'
+    + '<div class="card-body">'
+    +   '<div class="card-top">'
+    +     '<div class="name">'+esc(x["屋苑座層室"])+'</div>'
+    +     '<div class="price">$'+fmt(x["售價萬"])+'萬<small>售價</small></div>'
+    +   '</div>'
+    +   '<div class="meta">'
+    +     '<span>實用面積 <b>'+fmt(x["實用呎"])+' 呎</b></span>'
+    +     '<span>呎價 <b>$'+fmt(x["呎價"])+'/呎</b></span>'
+    +     '<span>座向 <b>'+esc(x["座向"])+'</b></span>'
+    +   '</div>'
+    +   note
+    + '</div></article>';
+}
+
+function matchesQuery(x, q){
+  if (!q) return true;
+  return x["屋苑座層室"].toLowerCase().indexOf(q.toLowerCase()) !== -1;
+}
+var SORT_LABELS = {
+  "price-asc":"售價：低至高", "price-desc":"售價：高至低",
+  "ppsf-asc":"呎價：低至高", "ppsf-desc":"呎價：高至低",
+  "area-asc":"面積：小至大", "area-desc":"面積：大至小"
+};
+/* The listings exactly as currently filtered / searched / sorted on screen. */
+function currentView(){
+  var q = state.q.trim();
+  var groups = [], shown = 0, total = 0;
+  CATEGORIES.forEach(function(c){
+    total += c["放盤"].length;
+    if (state.cat !== "全部" && state.cat !== c["類別"]) return;
+    var items = c["放盤"].filter(function(x){
+      return matchesQuery(x, q);
+    }).slice().sort(SORTERS[state.sort]);
+    if (!items.length) return;
+    shown += items.length;
+    groups.push({ cat: c, items: items });
+  });
+  return { q: q, groups: groups, shown: shown, total: total };
+}
+function viewMetaText(v){
+  var parts = ["戶型：" + state.cat];
+  if (v.q) parts.push("搜尋：「" + v.q + "」");
+  parts.push("排序：" + SORT_LABELS[state.sort]);
+  parts.push("顯示 " + v.shown + " / " + v.total + " 項");
+  return parts.join(" · ");
+}
+function render(){
+  renderSummary();
+  renderTabs();
+  var v = currentView();
+  var html = "";
+  v.groups.forEach(function(g){
+    var c = g.cat, items = g.items;
+    html += '<section class="cat" aria-label="'+esc(c["類別"])+'">'
+      + '<div class="cat-head">'
+      +   '<h2><span class="bar">▍</span>'+esc(c["類別"])+'</h2>'
+      +   '<span class="sub">顯示 '+items.length+' / 30 項 · 網站顯示總數 '+fmt(c["網站顯示總數未剔除單幢前"])+' 項（未剔除單幢前）</span>'
+      +   '<span class="cat-link-wrap"><a class="cat-link" href="'+esc(c["中原列表連結"])+'" target="_blank" rel="noopener noreferrer">一按進入中原'+esc(c["類別"])+'列表 ›</a></span>'
+      + '</div>'
+      + '<div class="grid">' + items.map(cardHtml).join("") + '</div>'
+      + '</section>';
+  });
+  if (!v.shown){
+    html = '<div class="empty">找不到符合「'+esc(v.q)+'」的放盤。<br>'
+      + '<button type="button" id="resetBtn">清除搜尋，顯示全部</button></div>';
+  }
+  document.getElementById("results").innerHTML = html;
+  document.getElementById("count").innerHTML = "顯示 <strong>"+v.shown+"</strong> / "+v.total+" 項";
+  document.getElementById("printMeta").textContent = viewMetaText(v);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){
+    state.q = ""; document.getElementById("q").value = "";
+    document.getElementById("clearQ").style.display = "none";
+    render();
+  });
+}
+
+document.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-cat]");
+  if (btn){ state.cat = btn.getAttribute("data-cat"); render(); }
+});
+var qInput = document.getElementById("q");
+qInput.addEventListener("input", function(){
+  state.q = qInput.value;
+  document.getElementById("clearQ").style.display = qInput.value ? "block" : "none";
+  render();
+});
+document.getElementById("clearQ").addEventListener("click", function(){
+  qInput.value = ""; state.q = "";
+  document.getElementById("clearQ").style.display = "none";
+  qInput.focus(); render();
+});
+document.getElementById("sort").addEventListener("change", function(e){
+  state.sort = e.target.value; render();
+});
+
+/* ---- 導出PDF：不依賴外部工具，按目前搜尋／篩選／排序結果在本頁產生 PDF ---- */
+var EXPORT_NOTES = [
+  "日期與收集時間：2026-12-16，15:03–15:14 HKT，資料來自中原地產網站列表。",
+  "地區範圍：中原地產元朗（全元朗 12 分區：屏山、元朗南新發展、流浮山、橫洲、朗屏、元朗站、元朗市中心、十八鄉、元朗東南、八鄉南、八鄉北、錦田）；不包天水圍及錦繡／加州／葡萄園，因網站將其列作獨立地區。",
+  "物業類別：買賣放售；私人屋苑（網站「私人住宅」篩選後，逐項剔除單幢洋樓／大廈／村屋／新盤廣告）。網站戶型只有 5 類（開放式、1房、2房、3房、4房或以上），沒有 5 房獨立類別。",
+  "網站顯示總數（未剔除單幢前）：開放式 121、1房 375、2房 1,864、3房 1,044、4房或以上 196。本頁每類只列售價最低的首 30 項。",
+  "限制：中原列表不顯示放盤編號、浴室數目及逐項詳情／相片連結；座向「—」代表列表未顯示；同價截斷按網站次序；可能重複的放盤已在備註標註。售價單位為 HK$ 萬，呎價為網站顯示的實用呎價（HK$/呎）。",
+  "放盤資料以中原地產網站即時顯示為準，售價及供應隨時變動。"
+];
+var lastPdfUrl = "";
+function pdfWrap(ctx, text, maxW){
+  var tokens = String(text || "").match(/[A-Za-z0-9][A-Za-z0-9$.,\/_+:\-]*|\s+|./g) || [];
+  var lines = [], line = "";
+  function pushLine(){ if (line.replace(/\s+$/, "")) lines.push(line.replace(/\s+$/, "")); line = ""; }
+  for (var i = 0; i < tokens.length; i++){
+    var t = tokens[i];
+    if (/^\s+$/.test(t)){ if (line && ctx.measureText(line + " ").width <= maxW) line += " "; continue; }
+    if (ctx.measureText(line + t).width <= maxW){ line += t; continue; }
+    pushLine();
+    while (ctx.measureText(t).width > maxW && t.length > 1){
+      var cut = t.length - 1;
+      while (cut > 1 && ctx.measureText(t.slice(0, cut)).width > maxW) cut--;
+      lines.push(t.slice(0, cut)); t = t.slice(cut);
+    }
+    line = t;
+  }
+  pushLine();
+  return lines.length ? lines : [""];
+}
+function pdfRoundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+function buildPdfBlob(dataUrls){
+  function strBytes(s){ var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; }
+  function b64Bytes(u){
+    var bin = atob(u.slice(u.indexOf(",") + 1)), a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return a;
+  }
+  var parts = [], offsets = [], len = 0;
+  function push(b){ parts.push(b); len += b.length; }
+  function obj(n, body){
+    offsets[n] = len; push(strBytes(n + " 0 obj\n")); push(body); push(strBytes("\nendobj\n"));
+  }
+  var n = dataUrls.length, kids = [];
+  for (var i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
+  push(strBytes("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"));
+  obj(1, strBytes("<< /Type /Catalog /Pages 2 0 R >>"));
+  obj(2, strBytes("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>"));
+  for (var p = 0; p < n; p++){
+    var pageObj = 3 + p * 3, contentObj = 4 + p * 3, imageObj = 5 + p * 3;
+    obj(pageObj, strBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im" + p + " " + imageObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>"));
+    var content = "q 595.28 0 0 841.89 0 0 cm /Im" + p + " Do Q\n";
+    obj(contentObj, strBytes("<< /Length " + content.length + " >>\nstream\n" + content + "endstream"));
+    var jpeg = b64Bytes(dataUrls[p]);
+    offsets[imageObj] = len;
+    push(strBytes(imageObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n"));
+    push(jpeg); push(strBytes("\nendstream\nendobj\n"));
+  }
+  var xrefAt = len, count = 3 + n * 3, xref = "xref\n0 " + count + "\n0000000000 65535 f \n";
+  for (var o = 1; o < count; o++){
+    var off = String(offsets[o] || 0);
+    while (off.length < 10) off = "0" + off;
+    xref += off + " 00000 n \n";
+  }
+  push(strBytes(xref + "trailer\n<< /Size " + count + " /Root 1 0 R >>\nstartxref\n" + xrefAt + "\n%%EOF\n"));
+  return new Blob(parts, { type: "application/pdf" });
+}
+function generatePdfPages(v){
+  var PW = 1240, PH = 1754, M = 80, CW = PW - 2 * M, BOTTOM = PH - 100;
+  var FONT = '"Noto Sans TC","PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif';
+  var INK = "#2b1418", MUT = "#7a565e", LINE = "#f0d3d8", ACC = "#c8102e",
+      DARK = "#9c0b24", PRICE = "#b30d28", SOFT = "#fdecef";
+  var pages = [], ctx = null, y = M;
+  function newPage(first){
+    var c = document.createElement("canvas"); c.width = PW; c.height = PH;
+    ctx = c.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, PW, PH);
+    ctx.textBaseline = "top"; ctx.textAlign = "left";
+    pages.push(c); y = M;
+    if (!first){
+      ctx.font = "900 30px " + FONT; ctx.fillStyle = DARK;
+      ctx.fillText("中原元朗放盤公開版（續）", M, y);
+      y += 52; ctx.fillStyle = LINE; ctx.fillRect(M, y, CW, 2); y += 30;
+    }
+  }
+  function drawWrapped(text, font, color, lh, x, maxW){
+    ctx.font = font; ctx.fillStyle = color;
+    var lines = pdfWrap(ctx, text, maxW);
+    for (var i = 0; i < lines.length; i++){ ctx.fillText(lines[i], x, y); y += lh; }
+    return lines;
+  }
+  newPage(true);
+  /* 紅色標題橫額 */
+  var lede = "買賣放售，按戶型分類，每類按售價由低至高列出首 30 項，共 150 項。範圍為中原地產「全元朗」12 分區，只限私人屋苑。";
+  ctx.font = "400 28px " + FONT;
+  var ledeLines = pdfWrap(ctx, lede, CW - 56);
+  var bannerH = 34 + 38 + 68 + ledeLines.length * 40 + 30;
+  var grad = ctx.createLinearGradient(M, y, M + CW, y + bannerH);
+  grad.addColorStop(0, "#a50d27"); grad.addColorStop(0.55, "#c8102e"); grad.addColorStop(1, "#e02644");
+  ctx.fillStyle = grad; pdfRoundRect(ctx, M, y, CW, bannerH, 20); ctx.fill();
+  var by = y + 34;
+  ctx.font = "400 26px " + FONT; ctx.fillStyle = "rgba(255,255,255,.9)";
+  ctx.fillText("2026年12月16日 · 收集時間 15:03–15:14 HKT · 資料來源：中原地產", M + 28, by); by += 42;
+  ctx.font = "900 52px " + FONT; ctx.fillStyle = "#ffffff";
+  ctx.fillText("中原元朗放盤公開版", M + 28, by); by += 72;
+  ctx.font = "400 28px " + FONT; ctx.fillStyle = "rgba(255,255,255,.93)";
+  for (var li = 0; li < ledeLines.length; li++){ ctx.fillText(ledeLines[li], M + 28, by); by += 40; }
+  y += bannerH + 24;
+  drawWrapped("本次導出：" + viewMetaText(v), "700 28px " + FONT, INK, 40, M, CW);
+  y += 10;
+  /* 各戶型概要表 */
+  var sumCols = [0, 300, 540, 760];
+  var sumHead = ["戶型", "最低售價", "本表列出", "網站顯示總數（未剔除單幢前）"];
+  ctx.fillStyle = SOFT; ctx.fillRect(M, y, CW, 52);
+  ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.strokeRect(M, y, CW, 52);
+  ctx.font = "900 26px " + FONT; ctx.fillStyle = DARK;
+  for (var h = 0; h < sumHead.length; h++) ctx.fillText(sumHead[h], M + sumCols[h] + 16, y + 11);
+  y += 52;
+  CATEGORIES.forEach(function(c){
+    var low = Math.min.apply(null, c["放盤"].map(function(x){ return x["售價萬"]; }));
+    ctx.strokeStyle = LINE; ctx.strokeRect(M, y, CW, 50);
+    ctx.font = "700 27px " + FONT; ctx.fillStyle = INK;
+    ctx.fillText(c["類別"], M + sumCols[0] + 16, y + 10);
+    ctx.font = "900 27px " + FONT; ctx.fillStyle = PRICE;
+    ctx.fillText("$" + fmt(low) + "萬", M + sumCols[1] + 16, y + 10);
+    ctx.font = "400 27px " + FONT; ctx.fillStyle = INK;
+    ctx.fillText("首 30 項", M + sumCols[2] + 16, y + 10);
+    ctx.fillText(fmt(c["網站顯示總數未剔除單幢前"]) + " 項", M + sumCols[3] + 16, y + 10);
+    y += 50;
+  });
+  y += 16;
+  if (!v.shown){
+    drawWrapped("找不到符合「" + v.q + "」的放盤。", "400 30px " + FONT, MUT, 42, M, CW);
+  }
+  /* 放盤列表：排名／屋苑座層室／實用面積／售價／呎價／座向 */
+  var colX = [0, 70, 530, 670, 810, 970];
+  function catHead(c, count, cont){
+    if (y + 150 > BOTTOM) newPage(false);
+    ctx.fillStyle = SOFT; pdfRoundRect(ctx, M, y, CW, 64, 12); ctx.fill();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2; pdfRoundRect(ctx, M, y, CW, 64, 12); ctx.stroke();
+    ctx.font = "900 36px " + FONT; ctx.fillStyle = DARK;
+    var title = "▍" + c["類別"] + (cont ? "（續）" : "");
+    ctx.fillText(title, M + 18, y + 13);
+    var tw = ctx.measureText(title).width;
+    ctx.font = "400 25px " + FONT; ctx.fillStyle = MUT;
+    ctx.fillText("顯示 " + count + " / 30 項 · 網站顯示總數 " + fmt(c["網站顯示總數未剔除單幢前"]) + " 項（未剔除單幢前）", M + 36 + tw, y + 19);
+    y += 76;
+    if (!cont){
+      drawWrapped("中原列表：" + c["中原列表連結"], "400 24px " + FONT, MUT, 32, M + 4, CW - 8);
+      y += 6;
+    }
+    var heads = ["排名", "屋苑座層室", "實用面積", "售價", "呎價", "座向"];
+    ctx.font = "700 25px " + FONT; ctx.fillStyle = MUT;
+    for (var i = 0; i < heads.length; i++) ctx.fillText(heads[i], M + colX[i] + 4, y);
+    y += 38;
+    ctx.fillStyle = LINE; ctx.fillRect(M, y, CW, 3); y += 10;
+  }
+  v.groups.forEach(function(g){
+    catHead(g.cat, g.items.length, false);
+    g.items.forEach(function(x){
+      ctx.font = "700 29px " + FONT;
+      var nameLines = pdfWrap(ctx, x["屋苑座層室"], 440);
+      var noteLines = [];
+      if (x["備註"]){
+        ctx.font = "400 24px " + FONT;
+        noteLines = pdfWrap(ctx, "備註：" + x["備註"], 440);
+      }
+      var rowH = Math.max(nameLines.length * 38, 44) + noteLines.length * 32 + 16;
+      if (y + rowH > BOTTOM){
+        newPage(false);
+        catHead(g.cat, g.items.length, true);
+      }
+      ctx.font = "900 29px " + FONT; ctx.fillStyle = DARK;
+      ctx.fillText(String(x["排名"]), M + colX[0] + 8, y + 4);
+      var ny = y + 2;
+      ctx.font = "700 29px " + FONT; ctx.fillStyle = INK;
+      nameLines.forEach(function(t){ ctx.fillText(t, M + colX[1] + 4, ny); ny += 38; });
+      ctx.font = "400 24px " + FONT; ctx.fillStyle = DARK;
+      noteLines.forEach(function(t){ ctx.fillText(t, M + colX[1] + 4, ny); ny += 32; });
+      ctx.font = "400 28px " + FONT; ctx.fillStyle = INK;
+      ctx.fillText(fmt(x["實用呎"]) + " 呎", M + colX[2] + 4, y + 4);
+      ctx.font = "900 30px " + FONT; ctx.fillStyle = PRICE;
+      ctx.fillText("$" + fmt(x["售價萬"]) + "萬", M + colX[3] + 4, y + 3);
+      ctx.font = "400 28px " + FONT; ctx.fillStyle = INK;
+      ctx.fillText("$" + fmt(x["呎價"]) + "/呎", M + colX[4] + 4, y + 4);
+      ctx.fillText(x["座向"], M + colX[5] + 4, y + 4);
+      y += rowH;
+      ctx.fillStyle = "#f7e3e7"; ctx.fillRect(M, y - 6, CW, 2);
+    });
+    y += 22;
+  });
+  /* 範圍與註明 */
+  if (y + 110 > BOTTOM) newPage(false);
+  y += 6;
+  drawWrapped("範圍與註明", "900 34px " + FONT, DARK, 46, M, CW);
+  y += 6;
+  EXPORT_NOTES.forEach(function(note){
+    ctx.font = "400 26px " + FONT;
+    var lines = pdfWrap(ctx, "• " + note, CW);
+    if (y + lines.length * 38 > BOTTOM) newPage(false);
+    ctx.font = "400 26px " + FONT; ctx.fillStyle = MUT;
+    lines.forEach(function(t){ ctx.fillText(t, M, y); y += 38; });
+    y += 10;
+  });
+  for (var fp = 0; fp < pages.length; fp++){
+    var fctx = pages[fp].getContext("2d");
+    fctx.font = "400 24px " + FONT; fctx.fillStyle = MUT;
+    fctx.textAlign = "center"; fctx.textBaseline = "top";
+    fctx.fillText("第 " + (fp + 1) + " / " + pages.length + " 頁", PW / 2, PH - 64);
+  }
+  return pages.map(function(c){ return c.toDataURL("image/jpeg", 0.87); });
+}
+var exporting = false;
+function exportPdf(){
+  if (exporting) return;
+  exporting = true;
+  var btns = document.querySelectorAll("[data-export]");
+  btns.forEach(function(b){ b.disabled = true; });
+  var status = document.getElementById("exportStatus");
+  var panel = document.getElementById("exportPanel");
+  status.textContent = "正在產生 PDF，請稍候…";
+  setTimeout(function(){
+    try {
+      var v = currentView();
+      var dataUrls = generatePdfPages(v);
+      var blob = buildPdfBlob(dataUrls);
+      if (lastPdfUrl && window.URL && URL.revokeObjectURL) URL.revokeObjectURL(lastPdfUrl);
+      lastPdfUrl = URL.createObjectURL(blob);
+      var dl = document.getElementById("downloadPdf");
+      dl.href = lastPdfUrl;
+      var filtered = state.cat !== "全部" || v.q || state.sort !== "price-asc";
+      dl.setAttribute("download", "中原元朗放盤公開版-2026-12-16" + (filtered ? "-篩選結果" : "") + ".pdf");
+      document.getElementById("exportPanelTitle").textContent = "PDF 已產生（共 " + dataUrls.length + " 頁）";
+      document.getElementById("exportPreview").innerHTML = dataUrls.map(function(u, i){
+        return '<img src="' + u + '" alt="PDF 第 ' + (i + 1) + ' 頁預覽">';
+      }).join("");
+      panel.hidden = false;
+      status.textContent = "PDF 已產生（" + viewMetaText(v) + "，共 " + dataUrls.length + " 頁），正在下載；如未自動下載，按下面紅色按鈕一按開啟。";
+      /* 一按即入：產生後立即自動觸發下載，毋須再按第二次 */
+      var auto = document.createElement("a");
+      auto.href = lastPdfUrl;
+      auto.setAttribute("download", dl.getAttribute("download") || "中原元朗放盤公開版.pdf");
+      document.body.appendChild(auto);
+      auto.click();
+      auto.remove();
+      if (panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      status.textContent = "導出失敗，請再按「導出PDF」重試。";
+    }
+    btns.forEach(function(b){ b.disabled = false; });
+    exporting = false;
+  }, 60);
+}
+document.querySelectorAll("[data-export]").forEach(function(b){
+  b.addEventListener("click", exportPdf);
+});
+render();
+</script>
+</body>
+</html>
