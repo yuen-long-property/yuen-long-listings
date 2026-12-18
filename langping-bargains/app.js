@@ -155,7 +155,7 @@ render();
 
 $("loginBtn").onclick = async () => {
 if(!configured) return toast("尚未完成 Supabase 設定，請按 README 設定 config.js");
-const username = $("username").value.trim().toLowerCase();
+const username = $("username").value.trim().toLowerCase().replace(/@langping\.local$/,"");
 const password = $("password").value;
 if(!username ||!password) return toast("請輸入用戶名稱和密碼");
 // 用戶名稱登入：內部轉成 username@langping.local
