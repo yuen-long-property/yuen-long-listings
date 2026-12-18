@@ -1,5 +1,5 @@
-const CACHE = "langping-bargains-v3";
-const ASSETS = ["./", "index.html", "app.js", "config.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
+const CACHE = "langping-bargains-v4";
+const ASSETS = ["./", "index.html", "app.js", "config.js", "manifest-v2.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
