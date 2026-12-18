@@ -216,9 +216,13 @@ init();
 // PWA 安裝
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{
-e.preventDefault(); deferredPrompt=e; $("installBtn").classList.remove("hidden");
+e.preventDefault(); deferredPrompt=e;
 });
-$("installBtn").onclick=async()=>{ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null;}};
+$("installBtn").onclick=async()=>{
+if(window.matchMedia("(display-mode: standalone)").matches) return toast("已安裝，正在App模式使用");
+if(deferredPrompt){ deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; deferredPrompt=null; if(r.outcome==="accepted") toast("安裝中，請查看桌面"); return; }
+toast("請按瀏覽器右上角「⋮」選單，選「安裝應用程式」或「加入主畫面」",6000);
+};
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 // 導出PDF：頁內以 canvas 繪製後組裝 PDF，不用 CDN
