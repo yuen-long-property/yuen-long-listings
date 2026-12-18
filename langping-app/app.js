@@ -69,6 +69,8 @@ ${acts?`<div class="actions">${acts}</div>`:""}
 function visibleListings(){
 let arr = listings.slice();
 const rf = $("roomFilter").value;
+const q = $("estateSearch").value.trim().toLowerCase();
+if(q) arr = arr.filter(x=>String(x.estate||"").toLowerCase().includes(q));
 if(rf) arr = arr.filter(x=>x.room_type===rf);
 const s = $("sortSel").value;
 const price = x => x.price_wan==null? Infinity: Number(x.price_wan);
@@ -163,6 +165,7 @@ $("cancelEditBtn").classList.add("hidden"); loadListings();
 $("cancelEditBtn").onclick = () => { editingId=null; fillForm({});
 $("formTitle").textContent="新增筍盤"; $("cancelEditBtn").classList.add("hidden");};
 $("roomFilter").onchange = render;
+$("estateSearch").oninput = render;
 $("sortSel").onchange = render;
 
 function refreshAuthUI(){
