@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5b301">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="朗屏筍盤">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>朗屏站分行筍盤分享</title>
+<style>
+:root{--yellow:#f5b301;--yellow-soft:#fff6d6;--ink:#2b2110;--muted:#7a6a4a;--line:#ead9a8;--bg:#fffdf4;--card:#fff;--red:#c0392b;--green:#1a7f4b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#ffd34d,#f5b301);padding:20px 16px 16px}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;color:#5c4a12;font-size:14px}
+.wrap{max-width:960px;margin:0 auto;padding:14px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 10px rgba(120,90,0,.06)}
+.notice{background:#fff3cd;border:1px solid #e6c65c;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.hidden{display:none!important}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--yellow);border-color:#d99e00;font-weight:700}
+button.danger{color:var(--red);border-color:#e5b4ae}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+label{font-size:13px;color:var(--muted);display:block;margin:8px 0 3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.toolbar select{width:auto;flex:1 1 140px}
+h2{font-size:18px;margin:18px 0 6px}
+.featured{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.featured{grid-template-columns:repeat(3,1fr)}}
+.listing{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;overflow-wrap:anywhere}
+.featured .listing{background:var(--yellow-soft);border-color:#e6c65c}
+.listing .estate{font-weight:700;font-size:16px}
+.listing .unit{color:var(--muted);font-size:14px}
+.price{font-size:20px;font-weight:800;color:#9a6b00}
+.meta{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;background:var(--yellow-soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;margin:2px 2px 2px 0}
+.tag.key{background:#e8f6ee;border-color:#bfe3cf;color:var(--green)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.actions button{padding:5px 10px;font-size:13px}
+.star.on{background:var(--yellow);font-weight:700}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#333;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:50;max-width:92vw;text-align:center}
+.userbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+small{color:var(--muted)}
+@media print{.toolbar,.actions,#loginCard,#formCard,button{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>朗屏站分行筍盤分享</h1>
+  <p>提供及分享樓盤資訊 · 會員登入後可新增及修改自己輸入的筍盤</p>
+</header>
+<div class="wrap">
+  <div id="setupNotice" class="notice hidden">
+    <strong>尚未完成設定：</strong>請先按 README 建立 Supabase 免費項目、執行 supabase-setup.sql，並在 config.js 填入 SUPABASE_URL 及 SUPABASE_ANON_KEY。現時顯示示範資料預覽版面，登入及儲存功能暫停。
+  </div>
+
+  <div class="card userbar">
+    <div id="userInfo">未登入</div>
+    <div class="row">
+      <button id="installBtn" class="hidden">安裝到桌面</button>
+      <button id="pdfBtn">導出PDF</button>
+      <button id="logoutBtn" class="hidden">登出</button>
+    </div>
+  </div>
+
+  <section id="loginCard" class="card">
+    <h2 style="margin-top:0">會員登入</h2>
+    <label for="username">用戶名稱</label>
+    <input id="username" autocomplete="username" placeholder="管理員提供給你的用戶名稱">
+    <label for="password">密碼</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="密碼">
+    <div style="margin-top:12px"><button id="loginBtn" class="primary">登入</button></div>
+    <small>會員帳戶由管理員新增。未登出的話，下次開啟會保持登入狀態，不用重新登入。</small>
+  </section>
+
+  <section id="formCard" class="card hidden">
+    <h2 style="margin-top:0" id="formTitle">新增筍盤</h2>
+    <small>全部欄位可選填。</small>
+    <div class="grid2">
+      <div><label for="fEstate">屋苑</label><input id="fEstate" placeholder="例如：朗城滙"></div>
+      <div><label for="fUnit">單位（座／層／室）</label><input id="fUnit" placeholder="例如：5座低層A室"></div>
+      <div><label for="fPrice">售價（萬）</label><input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：600"></div>
+      <div><label for="fArea">實用面積（呎）</label><input id="fArea" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：362"></div>
+      <div><label for="fRoom">戶型</label>
+        <select id="fRoom"><option value="">（選填）</option><option>開放式</option><option>1房</option><option>2房</option><option>3房</option><option>4房或以上</option></select></div>
+      <div><label for="fViewing">約睇／鎖匙</label>
+        <select id="fViewing"><option value="">（選填）</option><option>約睇</option><option>鎖匙</option></select></div>
+    </div>
+    <label>@均價（自動計算）</label>
+    <input id="fAvg" readonly value="—">
+    <label for="fRemark">備註</label>
+    <textarea id="fRemark" rows="2" placeholder="例如：業主急售、可議價"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button id="saveBtn" class="primary">儲存</button>
+      <button id="cancelEditBtn" class="hidden">取消修改</button>
+    </div>
+  </section>
+
+  <h2>推介筍盤（最多6個）</h2>
+  <div id="featured" class="featured"></div>
+  <p id="featuredEmpty" class="meta">暫時未有推介筍盤。</p>
+
+  <h2>全部筍盤</h2>
+  <div class="toolbar">
+    <select id="roomFilter" aria-label="戶型篩選">
+      <option value="">全部戶型</option><option>開放式</option><option>1房</option><option>2房</option><option>3房</option><option>4房或以上</option>
+    </select>
+    <select id="sortSel" aria-label="排序">
+      <option value="new">最新輸入優先</option>
+      <option value="priceAsc">售價：低至高</option>
+      <option value="priceDesc">售價：高至低</option>
+      <option value="roomAsc">戶型：開放式至4房或以上</option>
+      <option value="roomDesc">戶型：4房或以上至開放式</option>
+    </select>
+  </div>
+  <p class="meta" id="countInfo"></p>
+  <div id="list" style="display:grid;gap:10px"></div>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
