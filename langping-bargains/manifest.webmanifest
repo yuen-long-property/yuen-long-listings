@@ -1,1 +1,1 @@
-{"background_color": "#fffdf4", "display": "standalone", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}], "name": "朗屏站分行筍盤分享", "short_name": "朗屏筍盤", "start_url": ".", "theme_color": "#f5b301"}
+{"name": "朗屏站分行筍盤分享", "short_name": "朗屏筍盤", "lang": "zh-HK", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#fffdf4", "theme_color": "#f5b301", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
