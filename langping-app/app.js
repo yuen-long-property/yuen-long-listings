@@ -222,7 +222,7 @@ $("installBtn").onclick=async()=>{
 if(window.matchMedia("(display-mode: standalone)").matches) return toast("已安裝，正在App模式使用");
 deferredPrompt=deferredPrompt||window.__deferredInstall;
 if(deferredPrompt){ deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; deferredPrompt=null; if(r.outcome==="accepted") toast("安裝中，請查看桌面"); return; }
-if(/WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)){
+if(/WhatsApp|FBAN|FBAV|Instagram|Line\/|SamsungBrowser/i.test(navigator.userAgent)){
 location.href="intent://yuen-long-property.github.io/yuen-long-listings/langping-app/#Intent;scheme=https;package=com.android.chrome;end";
 return;
 }

@@ -222,8 +222,8 @@ $("installBtn").onclick=async()=>{
 if(window.matchMedia("(display-mode: standalone)").matches) return toast("已安裝，正在App模式使用");
 deferredPrompt=deferredPrompt||window.__deferredInstall;
 if(deferredPrompt){ deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; deferredPrompt=null; if(r.outcome==="accepted") toast("安裝中，請查看桌面"); return; }
-if(/WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)){
-location.href="intent://yuen-long-property.github.io/yuen-long-listings/langping-bargains/#Intent;scheme=https;package=com.android.chrome;end";
+if(/WhatsApp|FBAN|FBAV|Instagram|Line\/|SamsungBrowser/i.test(navigator.userAgent)){
+location.href="intent://yuen-long-property.github.io/yuen-long-listings/langping-app/#Intent;scheme=https;package=com.android.chrome;end";
 return;
 }
 alert("安裝方法：\n1. 按瀏覽器右上角「⋮」選單\n2. 選「安裝應用程式」或「加入主畫面」\n3. 按「安裝」\n\n桌面會出現「朗屏筍盤」圖示。");
