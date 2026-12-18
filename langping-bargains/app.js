@@ -221,7 +221,7 @@ e.preventDefault(); deferredPrompt=e;
 $("installBtn").onclick=async()=>{
 if(window.matchMedia("(display-mode: standalone)").matches) return toast("已安裝，正在App模式使用");
 if(deferredPrompt){ deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; deferredPrompt=null; if(r.outcome==="accepted") toast("安裝中，請查看桌面"); return; }
-toast("請按瀏覽器右上角「⋮」選單，選「安裝應用程式」或「加入主畫面」",6000);
+alert("安裝方法：\n1. 按瀏覽器右上角「⋮」選單\n2. 選「安裝應用程式」或「加入主畫面」\n3. 按「安裝」\n\n桌面會出現「朗屏筍盤」圖示。");
 };
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 
