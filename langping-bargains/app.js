@@ -214,12 +214,13 @@ sb.auth.onAuthStateChange((_e,session)=>applySession(session));
 init();
 
 // PWA 安裝
-let deferredPrompt=null;
+let deferredPrompt=window.__deferredInstall||null;
 window.addEventListener("beforeinstallprompt",e=>{
-e.preventDefault(); deferredPrompt=e;
+e.preventDefault(); deferredPrompt=e; window.__deferredInstall=e;
 });
 $("installBtn").onclick=async()=>{
 if(window.matchMedia("(display-mode: standalone)").matches) return toast("已安裝，正在App模式使用");
+deferredPrompt=deferredPrompt||window.__deferredInstall;
 if(deferredPrompt){ deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; deferredPrompt=null; if(r.outcome==="accepted") toast("安裝中，請查看桌面"); return; }
 alert("安裝方法：\n1. 按瀏覽器右上角「⋮」選單\n2. 選「安裝應用程式」或「加入主畫面」\n3. 按「安裝」\n\n桌面會出現「朗屏筍盤」圖示。");
 };
