@@ -15,6 +15,28 @@ const p=parseFloat(priceWan), a=parseFloat(area);
 if(!isFinite(p)||!isFinite(a)||p<=0||a<=0) return null;
 return Math.round(p*10000/a);
 }
+// 單位組成：座1＋層30＋室F →「1座30樓F室」；缺項只顯示有填部分，全空回傳 null
+function composeUnit(block,floor,roomNo){
+const b=String(block??"").trim(), f=String(floor??"").trim(), r=String(roomNo??"").trim();
+let out="";
+if(b) out+=b.endsWith("座")?b:b+"座";
+if(f) out+=(f.endsWith("樓")||f.endsWith("層"))?f:f+"樓";
+if(r) out+=r.endsWith("室")?r:r+"室";
+return out||null;
+}
+// 修改既有資料：把 unit 文字解析回座／層／室；解析不到把原文字放室格，不遺失
+function parseUnit(unit){
+const s=String(unit??"").trim();
+if(!s) return {block:"",floor:"",roomNo:""};
+let rest=s, block="", floor="", roomNo="";
+let m=rest.match(/^(.+?)座/);
+if(m){ block=m[1]; rest=rest.slice(m[0].length); }
+m=rest.match(/^(.+?)(樓|層)/);
+if(m){ floor=m[2]==="層"?m[1]+"層":m[1]; rest=rest.slice(m[0].length); }
+if(rest) roomNo=rest.endsWith("室")?rest.slice(0,-1):rest;
+if(!block&&!floor&&roomNo===s) roomNo=s; // 無座/樓/層標記的原文字整段放室格
+return {block,floor,roomNo};
+}
 function fmt(n){ return n==null? "—": Number(n).toLocaleString("zh-HK");}
 const isAdmin = () => profile && profile.role === "admin";
 
@@ -80,13 +102,14 @@ listings = data || []; render();
 
 function formData(){
 const num = id => { const v=$(id).value.trim(); return v===""?null:Number(v);};
-return { estate:$("fEstate").value.trim()||null, unit:$("fUnit").value.trim()||null,
+return { estate:$("fEstate").value.trim()||null, unit:composeUnit($("fBlock").value,$("fFloor").value,$("fRoomNo").value),
 price_wan:num("fPrice"), area_sqft:num("fArea"),
 room_type:$("fRoom").value||null, viewing:$("fViewing").value||null,
 remark:$("fRemark").value.trim()||null};
 }
 function fillForm(x){
-$("fEstate").value=x.estate||""; $("fUnit").value=x.unit||"";
+$("fEstate").value=x.estate||"";
+const u=parseUnit(x.unit); $("fBlock").value=u.block; $("fFloor").value=u.floor; $("fRoomNo").value=u.roomNo;
 $("fPrice").value=x.price_wan??""; $("fArea").value=x.area_sqft??"";
 $("fRoom").value=x.room_type||""; $("fViewing").value=x.viewing||"";
 $("fRemark").value=x.remark||""; updateAvg();

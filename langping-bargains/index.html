@@ -29,6 +29,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
 label{font-size:13px;color:var(--muted);display:block;margin:8px 0 3px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:0 1 auto}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -85,9 +86,13 @@ small{color:var(--muted)}
   <section id="formCard" class="card hidden">
     <h2 style="margin-top:0" id="formTitle">新增筍盤</h2>
     <small>全部欄位可選填。</small>
+    <div><label for="fEstate">屋苑</label><input id="fEstate" placeholder="例如：朗城滙"></div>
+    <div class="grid3">
+      <div><label for="fBlock">座</label><input id="fBlock" placeholder="例如：1"></div>
+      <div><label for="fFloor">層</label><input id="fFloor" placeholder="例如：30"></div>
+      <div><label for="fRoomNo">室</label><input id="fRoomNo" placeholder="例如：F"></div>
+    </div>
     <div class="grid2">
-      <div><label for="fEstate">屋苑</label><input id="fEstate" placeholder="例如：朗城滙"></div>
-      <div><label for="fUnit">單位（座／層／室）</label><input id="fUnit" placeholder="例如：5座低層A室"></div>
       <div><label for="fPrice">售價（萬）</label><input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：600"></div>
       <div><label for="fArea">實用面積（呎）</label><input id="fArea" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：362"></div>
       <div><label for="fRoom">戶型</label>
