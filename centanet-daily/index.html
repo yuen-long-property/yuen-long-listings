@@ -133,6 +133,10 @@
     margin-left:auto;font-size:.82rem;font-weight:700;color:var(--brand);
     background:var(--brand-soft);border-radius:999px;padding:3px 11px;white-space:nowrap;
   }
+  .day-empty{
+    background:var(--surface);border:1.5px dashed var(--line-strong);border-radius:var(--radius);
+    padding:16px;color:var(--muted);font-size:.92rem;text-align:center;
+  }
   .cards{display:grid;gap:10px;grid-template-columns:1fr}
   @media (min-width:680px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (min-width:980px){ .cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
@@ -344,29 +348,29 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="stat hero">
       <div>
         <div class="label">今日總網盤</div>
-        <div class="value">3,599<small>個</small></div>
+        <div class="value">3,604<small>個</small></div>
       </div>
-      <p class="side">2026 年 12 月 20 日總數：中原網站「全元朗 12 分區＋買樓＋私人住宅＋最新放盤」顯示總數，比昨天少 9 個。</p>
+      <p class="side">2026 年 12 月 21 日總數：中原網站「全元朗 12 分區＋買樓＋私人住宅＋最新放盤」顯示總數，比昨天多 5 個。</p>
     </div>
     <div class="stat">
       <div class="label">昨天總數</div>
-      <div class="value">3,608<small>個</small></div>
-      <div class="note">2026 年 12 月 19 日</div>
+      <div class="value">3,599<small>個</small></div>
+      <div class="note">2026 年 12 月 20 日</div>
     </div>
     <div class="stat">
       <div class="label">正負差</div>
-      <div class="value neg">-9</div>
-      <div class="note">比昨天少 9 個</div>
+      <div class="value pos">+5</div>
+      <div class="note">比昨天多 5 個</div>
     </div>
     <div class="stat">
       <div class="label">今日新增</div>
-      <div class="value">0<small>個</small></div>
-      <div class="note">今日新增 0 個</div>
+      <div class="value">1<small>項</small></div>
+      <div class="note">今日新增 1 項</div>
     </div>
     <div class="stat wide">
       <div class="label">更新日期時間</div>
-      <div class="value">2026 年 12 月 20 日（星期日）09:03</div>
-      <div class="note">收集時間 08:58–09:03；下次更新：2026 年 12 月 21 日早上 9:00</div>
+      <div class="value">2026 年 12 月 21 日（星期一）09:05 HKT</div>
+      <div class="note">下次更新：2026 年 12 月 22 日早上 9:00</div>
     </div>
   </section>
   <p class="stats-note">正負差是總網盤的淨增減，與「今日新增」數量未必相同：同一天亦可能有放盤下架或售出。</p>
@@ -441,10 +445,16 @@ document.addEventListener('DOMContentLoaded',()=>{
      新增放盤填入以下陣列即可，欄位：
      { added:"2026-12-17", estate:"屋苑", block:"座", floor:"樓層", unit:"室",
        district:"分區", rooms:"2房", area:實用面積呎, price:售價萬, psf:實用呎價, url:"https://…" }
-     rooms 只用：開放式 / 1房 / 2房 / 3房 / 4房或以上
-     2026-12-20 新增 0 項、2026-12-19 新增 1 項、2026-12-18 新增 1 項、2026-12-17 新增 0 項，
-     故最近 7 天列表只有以下 2 項。原頁連結用固定入口（列表卡無逐項連結）。 */
+     rooms 只用：開放式 / 1房 / 2房 / 3房 / 4房或以上（篩選用）；
+     roomsLabel 為卡面顯示的房數寫法（如 4房(1套房)），不填則顯示 rooms。
+     2026-12-21 新增 1 項、2026-12-20 新增 0 項、2026-12-19 新增 1 項、
+     2026-12-18 新增 1 項、2026-12-17 新增 0 項，故最近 7 天列表只有以下 3 項。
+     原頁連結用固定入口（列表卡無逐項連結）。 */
+  var DAY_GROUPS = ["2026-12-21","2026-12-20","2026-12-19","2026-12-18","2026-12-17"];
   var LISTINGS = [
+    { added:"2026-12-21", estate:"Yoho Town 2期 YOHO MIDTOWN", block:"8座", floor:"中層", unit:"C室",
+      district:"元朗站", rooms:"4房或以上", roomsLabel:"4房(1套房)", area:988, price:1250, psf:12651,
+      url:"https://hk.centanet.com/findproperty/list/buy?q=9duhlbce0xwoe" },
     { added:"2026-12-19", estate:"尚悅", block:"9座", floor:"中層", unit:"D室",
       district:"元朗東南", rooms:"2房", area:443, price:560, psf:12641,
       url:"https://hk.centanet.com/findproperty/list/buy?q=9duhlbce0xwoe" },
@@ -494,7 +504,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       + (unitParts ? '<div class="unit">' + esc(unitParts) + '</div>' : '')
       + '<div class="meta">'
       +   (it.district ? '<span class="chip">' + esc(it.district) + '</span>' : '')
-      +   (it.rooms ? '<span class="chip rooms">' + esc(it.rooms) + '</span>' : '')
+      +   (it.rooms ? '<span class="chip rooms">' + esc(it.roomsLabel || it.rooms) + '</span>' : '')
       + '</div>'
       + '<div class="figures">'
       +   '<div class="fig price"><div class="fl">售價</div><div class="fv">' + fmtNum(it.price) + '<small> 萬</small></div></div>'
@@ -520,7 +530,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       + '<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 14v4M10 16h4"/></svg></div>'
       + '<p class="big">最近 7 天暫無新增放盤</p>'
       + '<p class="small">每天早上 9:00 逐日比對，真正新增的放盤會按新增日期列在此處，只保留最近 7 天（包括當日）；基準放盤不作展示。</p>'
-      + '<span class="next">下次更新：2026 年 12 月 21 日早上 9:00</span>'
+      + '<span class="next">下次更新：2026 年 12 月 22 日早上 9:00</span>'
       + '</div>';
   }
 
@@ -551,19 +561,23 @@ document.addEventListener('DOMContentLoaded',()=>{
     countEl.textContent = "（顯示 " + items.length + " 個）";
 
     if (sortKey === "date-desc") {
-      /* 按新增日期分組，新至舊 */
+      /* 按新增日期分組，新至舊；未有搜尋／篩選時，零新增日期亦顯示 */
       var groups = {}, order = [];
       items.slice().sort(SORTS["date-desc"]).forEach(function(it){
         if (!groups[it.added]) { groups[it.added] = []; order.push(it.added); }
         groups[it.added].push(it);
       });
+      if (!q && !rooms && typeof DAY_GROUPS !== "undefined") order = DAY_GROUPS.slice();
       listEl.innerHTML = order.map(function(date){
         var d = parseDate(date);
+        var dayItems = groups[date] || [];
         return '<section class="day-group">'
           + '<div class="day-head"><span class="date">' + esc(fmtDate(date)) + '</span>'
           + '<span class="dow">' + WEEKDAYS[d.getDay()] + '</span>'
-          + '<span class="n">新增 ' + groups[date].length + ' 個</span></div>'
-          + '<div class="cards">' + groups[date].map(cardHtml).join("") + '</div>'
+          + '<span class="n">新增 ' + dayItems.length + ' 項</span></div>'
+          + (dayItems.length
+              ? '<div class="cards">' + dayItems.map(cardHtml).join("") + '</div>'
+              : '<div class="day-empty">當日新增 0 項，沒有新增放盤。</div>')
           + '</section>';
       }).join("");
     } else {
@@ -784,21 +798,48 @@ document.addEventListener('DOMContentLoaded',()=>{
         }
         y += 18;
       } else {
-        var lastDate = null;
-        for (var li = 0; li < items.length; li++){
-          var it = items[li];
-          if (sortKey === "date-desc" && it.added !== lastDate){
-            lastDate = it.added;
-            var sameDay = items.filter(function(x){ return x.added === it.added; }).length;
-            var head = fmtDate(it.added) + "（" + WEEKDAYS[parseDate(it.added).getDay()]
-              + "）· 新增 " + sameDay + " 個";
+        /* 未有搜尋／篩選並按日期排序時，零新增日期亦列入 PDF，與畫面一致 */
+        var entries = [], itemIndex = 0;
+        var showAllDays = sortKey === "date-desc"
+          && !document.getElementById("q").value.trim()
+          && !document.getElementById("rooms").value
+          && typeof DAY_GROUPS !== "undefined";
+        if (showAllDays) {
+          DAY_GROUPS.forEach(function(date){
+            var dayItems = items.filter(function(x){ return x.added === date; });
+            entries.push({ head: date, count: dayItems.length });
+            dayItems.forEach(function(x){ entries.push({ it: x, index: itemIndex++ }); });
+          });
+        } else {
+          var lastDate = null;
+          items.forEach(function(x){
+            if (sortKey === "date-desc" && x.added !== lastDate){
+              lastDate = x.added;
+              entries.push({ head: x.added,
+                count: items.filter(function(z){ return z.added === x.added; }).length });
+            }
+            entries.push({ it: x, index: itemIndex++ });
+          });
+        }
+        for (var ei = 0; ei < entries.length; ei++){
+          var entry = entries[ei];
+          if (entry.head){
+            var head = fmtDate(entry.head) + "（" + WEEKDAYS[parseDate(entry.head).getDay()]
+              + "）· 新增 " + entry.count + " 項";
             ensure(head, "800 34px " + FONT, 46, CW, 160);
             y += 8;
             drawWrapped(head, "800 34px " + FONT, BRAND, 46, M, CW);
             y += 8;
+            if (!entry.count){
+              ensure("當日新增 0 項，沒有新增放盤。", "400 29px " + FONT, 42, CW, 10);
+              drawWrapped("當日新增 0 項，沒有新增放盤。", "400 29px " + FONT, MUT, 42, M, CW);
+              y += 14;
+            }
+            continue;
           }
+          var it = entry.it, li = entry.index;
           var unitParts = [it.block, it.floor, it.unit].filter(Boolean).join(" · ");
-          var meta = [it.district, it.rooms].filter(Boolean).join(" · ");
+          var meta = [it.district, it.roomsLabel || it.rooms].filter(Boolean).join(" · ");
           var sections = [
             { t: (li + 1) + ". " + it.estate + (unitParts ? " " + unitParts : ""),
               f: "800 37px " + FONT, c: INK, lh: 46 },
