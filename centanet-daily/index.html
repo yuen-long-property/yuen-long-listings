@@ -348,19 +348,19 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="stat hero">
       <div>
         <div class="label">今日總網盤</div>
-        <div class="value">3,604<small>個</small></div>
+        <div class="value">3,606<small>個</small></div>
       </div>
-      <p class="side">2026 年 12 月 21 日總數：中原網站「全元朗 12 分區＋買樓＋私人住宅＋最新放盤」顯示總數，比昨天多 5 個。</p>
+      <p class="side">2026 年 12 月 23 日總數：中原網站「全元朗 12 分區＋買樓＋私人住宅＋最新放盤」顯示總數，較昨天增加 2 個。</p>
     </div>
     <div class="stat">
       <div class="label">昨天總數</div>
-      <div class="value">3,599<small>個</small></div>
-      <div class="note">2026 年 12 月 20 日</div>
+      <div class="value">3,604<small>個</small></div>
+      <div class="note">2026 年 12 月 22 日</div>
     </div>
     <div class="stat">
       <div class="label">正負差</div>
-      <div class="value pos">+5</div>
-      <div class="note">比昨天多 5 個</div>
+      <div class="value pos">+2</div>
+      <div class="note">較昨天增加 2 個</div>
     </div>
     <div class="stat">
       <div class="label">今日新增</div>
@@ -369,8 +369,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     </div>
     <div class="stat wide">
       <div class="label">更新日期時間</div>
-      <div class="value">2026 年 12 月 21 日（星期一）09:05 HKT</div>
-      <div class="note">下次更新：2026 年 12 月 22 日早上 9:00</div>
+      <div class="value">2026 年 12 月 23 日（星期三）09:16 HKT</div>
+      <div class="note">下次更新：2026 年 12 月 24 日早上 9:00</div>
     </div>
   </section>
   <p class="stats-note">正負差是總網盤的淨增減，與「今日新增」數量未必相同：同一天亦可能有放盤下架或售出。</p>
@@ -447,11 +447,18 @@ document.addEventListener('DOMContentLoaded',()=>{
        district:"分區", rooms:"2房", area:實用面積呎, price:售價萬, psf:實用呎價, url:"https://…" }
      rooms 只用：開放式 / 1房 / 2房 / 3房 / 4房或以上（篩選用）；
      roomsLabel 為卡面顯示的房數寫法（如 4房(1套房)），不填則顯示 rooms。
-     2026-12-21 新增 1 項、2026-12-20 新增 0 項、2026-12-19 新增 1 項、
-     2026-12-18 新增 1 項、2026-12-17 新增 0 項，故最近 7 天列表只有以下 3 項。
+     2026-12-23 新增 1 項、2026-12-22 新增 1 項、2026-12-21 新增 1 項、
+     2026-12-20 新增 0 項、2026-12-19 新增 1 項、2026-12-18 新增 1 項、
+     2026-12-17 新增 0 項，故最近 7 天列表只有以下 5 項。
      原頁連結用固定入口（列表卡無逐項連結）。 */
-  var DAY_GROUPS = ["2026-12-21","2026-12-20","2026-12-19","2026-12-18","2026-12-17"];
+  var DAY_GROUPS = ["2026-12-23","2026-12-22","2026-12-21","2026-12-20","2026-12-19","2026-12-18","2026-12-17"];
   var LISTINGS = [
+    { added:"2026-12-23", estate:"Yoho Town 1期", block:"7座", floor:"低層", unit:"G室",
+      district:"元朗站", rooms:"3房", roomsLabel:"3房(1套房)", area:637, price:900, psf:14128,
+      url:"https://hk.centanet.com/findproperty/list/buy?q=9duhlbce0xwoe" },
+    { added:"2026-12-22", estate:"Yoho Town 2期 YOHO MIDTOWN", block:"3座", floor:"低層", unit:"F室",
+      district:"元朗站", rooms:"3房", area:615, price:888, psf:14439,
+      url:"https://hk.centanet.com/findproperty/list/buy?q=9duhlbce0xwoe" },
     { added:"2026-12-21", estate:"Yoho Town 2期 YOHO MIDTOWN", block:"8座", floor:"中層", unit:"C室",
       district:"元朗站", rooms:"4房或以上", roomsLabel:"4房(1套房)", area:988, price:1250, psf:12651,
       url:"https://hk.centanet.com/findproperty/list/buy?q=9duhlbce0xwoe" },
@@ -530,7 +537,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       + '<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 14v4M10 16h4"/></svg></div>'
       + '<p class="big">最近 7 天暫無新增放盤</p>'
       + '<p class="small">每天早上 9:00 逐日比對，真正新增的放盤會按新增日期列在此處，只保留最近 7 天（包括當日）；基準放盤不作展示。</p>'
-      + '<span class="next">下次更新：2026 年 12 月 22 日早上 9:00</span>'
+      + '<span class="next">下次更新：2026 年 12 月 24 日早上 9:00</span>'
       + '</div>';
   }
 
